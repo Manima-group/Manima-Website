@@ -44,7 +44,13 @@
   }
   h1, h2, h3 {
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
+  /* Grid and flex children may shrink below their content width (prevents long
+     form options or words from pushing the page wider than the phone screen). */
+  .grid > *, .flex > * { min-width: 0; }
+  select, input, textarea { max-width: 100%; }
+  img, svg, video { max-width: 100%; }
   p {
     text-wrap: pretty;
   }
@@ -99,7 +105,11 @@
     font-size: 0.95rem;
     line-height: 1.2;
     transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
-    white-space: nowrap;
+    white-space: normal;
+    text-align: center;
+  }
+  @media (min-width: 640px) {
+    .btn { white-space: nowrap; }
   }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(17, 24, 39, 0.35); }
   .btn:active { transform: translateY(0) scale(0.98); box-shadow: none; transition-duration: 60ms; }
@@ -242,6 +252,30 @@
   @keyframes stagger-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }
 
+
+/* Drawn lines (diagrams, process timeline) and counters. Lines are fully drawn by default;
+   they only start undrawn once JavaScript has marked the page (html.js-motion) and the
+   visitor has not asked for reduced motion. */
+@layer components {
+  .draw-line { transform-origin: top; transition: transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 140ms); }
+  .draw-pop { transition: opacity 300ms var(--ease-out); transition-delay: calc(var(--i, 0) * 140ms + 450ms); }
+  .js-motion [data-draw]:not([data-drawn]) .draw-line { transform: scaleY(0); }
+  .js-motion [data-draw]:not([data-drawn]) .draw-pop { opacity: 0; }
+  @media (min-width: 1024px) {
+    [data-draw-axis="auto"] .draw-line, .timeline .draw-line { transform-origin: left; }
+    .js-motion [data-draw-axis="auto"]:not([data-drawn]) .draw-line, .js-motion .timeline:not([data-drawn]) .draw-line { transform: scaleX(0); }
+  }
+  .timeline .draw-line { transition-duration: 1400ms; transition-delay: 100ms; }
+  .timeline-dot { transition: transform 400ms var(--ease-out), background-color 200ms var(--ease-out), opacity 400ms var(--ease-out); transition-delay: calc(var(--i, 0) * 180ms + 200ms); }
+  .js-motion .timeline:not([data-drawn]) .timeline-dot { transform: scale(0); opacity: 0; }
+  .timeline li:hover .timeline-dot { background-color: var(--color-orange-600); transform: scale(1.25); transition-delay: 0ms; }
+  .flow-node { transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+  .flow-node:hover { border-color: var(--color-orange-600); transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(17, 24, 39, 0.35); }
+  .stat-num { font-variant-numeric: tabular-nums; }
+  .stat-line { transform-origin: left; transition: transform 600ms var(--ease-out), width 300ms var(--ease-out); transition-delay: calc(var(--i, 0) * 120ms + 300ms), 0ms; }
+  .js-motion [data-draw]:not([data-drawn]) .stat-line { transform: scaleX(0); }
+}
+
 /* Quick contact */
 @layer components {
   .quick-contact-item { transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
@@ -262,6 +296,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-reveal="pending"] { opacity: 1; transform: none; }
+  .flow-node:hover { transform: none; }
   .btn:hover, a.group:active, .card-hover:active, .btn:active { transform: none; }
   .group:hover .img-zoom img, .img-zoom:hover img { transform: none; }
 }

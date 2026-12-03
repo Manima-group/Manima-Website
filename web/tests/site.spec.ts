@@ -134,3 +134,19 @@ test("scroll reveal never hides content for reduced-motion visitors", async ({ b
   await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
   await ctx.close();
 });
+
+test("no page is wider than a small phone screen", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 800 } });
+  const page = await ctx.newPage();
+  for (const p of ["/", "/services/ai-agents", "/services/digital-twin-development", "/industries/government-public-sector", "/products/kokila", "/about", "/contact", "/get-a-quote"]) {
+    await page.goto(p);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(w, p).toBeLessThanOrEqual(360);
+  }
+  await ctx.close();
+});
+
+test("at-a-glance counters render the true figures in the HTML", async ({ request }) => {
+  const html = await (await request.get("/")).text();
+  for (const n of ["17", "4", "10", "11"]) expect(html).toContain(`data-count="${n}"`);
+});
