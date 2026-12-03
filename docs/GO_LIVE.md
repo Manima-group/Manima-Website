@@ -1,5 +1,7 @@
 # Go live on a GoDaddy VPS
 
+> Using Oracle Cloud's free server instead? Follow [GO_LIVE_ORACLE.md](GO_LIVE_ORACLE.md) for buying the server and the firewall, then continue here from step 4.
+
 This guide takes the site from GitHub to a running server with HTTPS. Do the steps in order. Put it on a staging address first. Move www.manima.co.in over only when the founders approve.
 
 The domain and the GoDaddy email stay where they are. You only add DNS records that point at the server. Do **not** change nameservers or touch the MX records, or business@manima.co.in will stop receiving mail.

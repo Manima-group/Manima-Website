@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-time setup on a fresh server (AlmaLinux 8/9, as on GoDaddy VPS, or Ubuntu 22.04/24.04).
+# One-time setup on a fresh server: AlmaLinux 8/9 (GoDaddy VPS) or Ubuntu 22.04/24.04
+# (GoDaddy VPS or Oracle Cloud Always Free, x86 or ARM).
 # Run as root (or with sudo). Installs Docker and git, opens the firewall for
 # SSH/HTTP/HTTPS, adds 2 GB swap, and clones the website into /opt/manima-website.
 set -euo pipefail
@@ -26,11 +27,24 @@ elif command -v apt-get >/dev/null; then
   if ! command -v docker >/dev/null; then
     curl -fsSL https://get.docker.com | sh
   fi
-  ufw allow OpenSSH
-  ufw allow 80/tcp
-  ufw allow 443/tcp
-  ufw allow 443/udp
-  ufw --force enable
+  if [ "$(cat /sys/class/dmi/id/chassis_asset_tag 2>/dev/null)" = "OracleCloud.com" ]; then
+    # Oracle Cloud images ship their own iptables rules (needed for the boot
+    # volume and metadata service); Oracle advises against ufw. Insert HTTP/HTTPS
+    # before the image's final REJECT rule and persist it.
+    apt-get install -y iptables-persistent netfilter-persistent
+    for rule in "-p tcp --dport 80" "-p tcp --dport 443" "-p udp --dport 443"; do
+      iptables -C INPUT $rule -m state --state NEW -j ACCEPT 2>/dev/null || \
+        iptables -I INPUT 6 $rule -m state --state NEW -j ACCEPT
+    done
+    netfilter-persistent save
+    echo "Oracle Cloud: opened 80/443 in iptables. Also add ingress rules in the VCN security list (see docs/GO_LIVE_ORACLE.md)."
+  else
+    ufw allow OpenSSH
+    ufw allow 80/tcp
+    ufw allow 443/tcp
+    ufw allow 443/udp
+    ufw --force enable
+  fi
 else
   echo "Unsupported OS: $PRETTY_NAME" >&2
   exit 1
