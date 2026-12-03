@@ -10,3 +10,4 @@ api/private_uploads/
 web/test-results/
 web/playwright-report/
 .pytest_cache/
+web/tsconfig.tsbuildinfo
