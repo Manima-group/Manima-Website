@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03 — Premium motion and product visuals
+- Headings drop in word by word; key words are bold with an orange marker sweep.
+- Animated, labelled chat and call mockups (typing dots, messages appearing, replay) on the homepage, AI service pages and Kokila.
+- Illustrative dashboard screens for Manima Hub, GYM OS and Digital Twin monitoring, with growing bars, drawn trend lines and counters.
+- All of it is complete in the HTML, safe at 360 px, and switched off under reduced motion.
+
 ## 2026-12-03 — Static, SEO-first site
 - Switched the website to a fully static export for free hosting on Cloudflare Pages; security headers and redirects moved to `_headers` / `_redirects`.
 - Forms now email business@manima.co.in through Web3Forms (readable field labels, honeypot, reply-to), with email/phone/WhatsApp fallback when not configured. File uploads replaced by an "email us your documents" note.

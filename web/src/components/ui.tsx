@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { Icon } from "./Icon";
 import { absoluteUrl } from "@/content/site";
 
@@ -6,9 +7,39 @@ export function SectionHeading({ eyebrow, title, intro, as: H = "h2", align = "l
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <H className={`display mt-3 text-ink ${H === "h1" ? "text-[2.4rem] sm:text-5xl lg:text-[3.6rem]" : "text-[2rem] sm:text-[2.5rem]"}`}>{title}</H>
+      <H className={`display mt-3 text-ink ${H === "h1" ? "text-[2.4rem] sm:text-5xl lg:text-[3.6rem]" : "text-[2rem] sm:text-[2.5rem]"}`}><DropText text={title} /></H>
       {intro && <p className="mt-5 text-lg leading-8 text-body">{intro}</p>}
     </div>
+  );
+}
+
+/**
+ * Heading text that drops in word by word (CSS only; see .drop-word in globals.css).
+ * Wrap key words in *asterisks* to make them bold with an orange marker sweep.
+ * The full text is in the HTML, so search engines, screen readers and visitors
+ * without JavaScript or with reduced motion get the plain, finished heading.
+ */
+export function DropText({ text, start = 0 }: { text: string; start?: number }) {
+  let n = start;
+  const words = (chunk: string) =>
+    chunk.split(/(\s+)/).map((w, i) =>
+      !w ? null : /^\s+$/.test(w) ? " " : (
+        <span key={i} className="drop-word">
+          <span style={{ ["--w" as string]: n++ }}>{w}</span>
+        </span>
+      ),
+    );
+  return (
+    <>
+      {text.split(/(\*[^*]+\*)/).filter(Boolean).map((part, i) => {
+        if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
+          const first = n;
+          const inner = words(part.slice(1, -1));
+          return <strong key={i} className="hl" style={{ ["--hl" as string]: first }}>{inner}</strong>;
+        }
+        return <Fragment key={i}>{words(part)}</Fragment>;
+      })}
+    </>
   );
 }
 

@@ -2,7 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
-import { SectionHeading, CheckList, IllustrativeNote, JsonLd } from "@/components/ui";
+import { SectionHeading, CheckList, IllustrativeNote, JsonLd, DropText } from "@/components/ui";
+import { ChatMockup } from "@/components/ChatMockup";
+import { HubMockup, GymMockup, TwinMockup } from "@/components/Mockups";
+import { leadChat } from "@/content/demos";
 import { Founders } from "@/components/Founders";
 import { Testimonials } from "@/components/Testimonials";
 import { FlowDiagram, twinFlow } from "@/components/Diagrams";
@@ -71,10 +74,10 @@ export default function HomePage() {
           <div className="hero-rise">
             <p className="eyebrow">Software Engineering, Artificial Intelligence &amp; Digital Transformation</p>
             <h1 className="display mt-5 text-[2.6rem] text-ink sm:text-[3.6rem] lg:text-[4.1rem]">
-              Engineering Technology. <span className="text-orange-700">Solving Business Problems.</span>
+              <DropText text="Engineering Technology." /> <span className="text-orange-700"><DropText text="*Solving Business Problems.*" start={2} /></span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-body">
-              Manima AI-Tech Solutions helps businesses build intelligent software, automate operations and connect physical and digital environments through custom applications, AI/ML, Digital Twin technologies and enterprise integrations.
+              Manima AI-Tech Solutions helps businesses <strong className="em-strong">build intelligent software</strong>, <strong className="em-strong">automate operations</strong> and <strong className="em-strong">connect physical and digital environments</strong> through custom applications, AI/ML, Digital Twin technologies and enterprise integrations.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/submit-requirements" className="btn btn-primary">
@@ -156,7 +159,7 @@ export default function HomePage() {
       {/* Business challenges */}
       <section className="py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Business problems we solve" title="Most technology problems are business problems first." intro="We start with what is slowing the business down, then choose the technology. Here are the situations we are asked to fix most often." />
+          <SectionHeading eyebrow="Business problems we solve" title="Most technology problems are *business problems* first." intro="We start with what is slowing the business down, then choose the technology. Here are the situations we are asked to fix most often." />
           <div className="mt-14 grid border-t border-line lg:grid-cols-2">
             {challenges.map(([problem, solution], i) => (
               <div key={problem} className={`grid gap-2 border-b border-line py-7 sm:grid-cols-[1fr_1fr] sm:gap-8 ${i % 2 === 0 ? "lg:pr-10" : "lg:border-l lg:pl-10"}`}>
@@ -172,7 +175,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow="Our divisions" title="Six practices, one engineering team." />
+            <SectionHeading eyebrow="Our divisions" title="Six practices, *one engineering team.*" />
             <Link href="/services" className="link-arrow">View all services <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -195,17 +198,18 @@ export default function HomePage() {
       <section className="py-20 lg:py-28">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <SectionHeading eyebrow="Digital Twin and Industry 4.0" title="Bridging the Physical and Digital Worlds" />
+            <SectionHeading eyebrow="Digital Twin and Industry 4.0" title="Bridging the *Physical and Digital* Worlds" />
             <div className="text-lg leading-8 text-body">
               <p>
-                A digital twin is a digital representation of a physical asset, machine or process that uses operational data to reflect its state, so teams can monitor, analyse and simulate without standing next to the equipment.
+                A digital twin is a <strong className="em-strong">digital representation of a physical asset</strong>, machine or process that uses operational data to reflect its state, so teams can <strong className="em-strong">monitor, analyse and simulate</strong> without standing next to the equipment.
               </p>
               <p className="mt-4">
                 Manima builds the software layer: data integration, backend services, APIs, dashboards and the connection to 3D or VR environments.
               </p>
             </div>
           </div>
-          <div className="mt-14 border border-line bg-mist p-4 sm:p-8">
+          <div className="mt-14"><TwinMockup /></div>
+          <div className="mt-8 border border-line bg-mist p-4 sm:p-8">
             <FlowDiagram nodes={twinFlow} label="How data flows from a physical asset to its digital twin" />
             <p className="mt-6 text-sm leading-6 text-body">
               Control of physical machinery always remains behind industrial safety systems, engineering validation and vendor-approved interfaces. Hardware, PLC programming and safety controls are delivered with qualified specialist partners.
@@ -221,7 +225,7 @@ export default function HomePage() {
       {/* AI */}
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Artificial intelligence" title="Intelligence Built Into Your Business" intro="AI is most valuable when it sits inside the software people already use. We engineer AI features as reliable, tested services, not experiments." />
+          <SectionHeading eyebrow="Artificial intelligence" title="Intelligence *Built Into* Your Business" intro="AI is most valuable when it sits inside the software people already use. We engineer AI features as reliable, tested services, not experiments." />
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {aiItems.map(([t, d, href]) => (
               <Link key={t} href={href} className="group card-hover bg-white p-7 hover:bg-orange-50">
@@ -237,27 +241,14 @@ export default function HomePage() {
       <section className="py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:items-start">
           <div>
-            <SectionHeading eyebrow="AI chatbots and automation" title="Answer customers faster. Capture every enquiry." intro="Chatbots and voice agents that respond from your approved information, collect the details your team needs and hand over to a person when the conversation calls for it." />
+            <SectionHeading eyebrow="AI chatbots and automation" title="Answer customers faster. *Capture every enquiry.*" intro="Chatbots and voice agents that respond from your approved information, collect the details your team needs and hand over to a person when the conversation calls for it." />
             <div className="mt-8"><CheckList cols={1} items={["Website, WhatsApp and internal assistants", "Lead qualification straight into your CRM", "Human handoff and conversation logs", "Workflow automation with n8n and APIs"]} /></div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/services/ai-chatbot-development" className="btn btn-primary">Build an AI Chatbot</Link>
               <Link href="/services/business-automation" className="btn btn-secondary">Business automation</Link>
             </div>
           </div>
-          <figure className="border border-line">
-            <div className="flex items-center justify-between border-b border-line bg-mist px-5 py-3">
-              <span className="text-sm font-semibold text-ink">Website assistant</span>
-              <span className="rounded-[3px] bg-white px-2 py-0.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-200">Scripted demonstration</span>
-            </div>
-            <div className="space-y-4 p-5 text-[0.95rem]">
-              <p className="max-w-[85%] rounded-[4px] bg-mist p-3 text-ink">Hello, I&apos;m Kokila, Manima&apos;s business assistant. What would you like to improve?</p>
-              <p className="ml-auto max-w-[85%] rounded-[4px] bg-orange-700 p-3 text-white">We manage gym memberships in Excel and keep missing renewals.</p>
-              <p className="max-w-[85%] rounded-[4px] bg-mist p-3 text-ink">GYM OS, our fitness management software, tracks memberships, attendance and renewal dates. Would you like a demo, or should I note your requirements for our team?</p>
-              <p className="ml-auto max-w-[85%] rounded-[4px] bg-orange-700 p-3 text-white">A demo, please.</p>
-              <p className="max-w-[85%] rounded-[4px] bg-mist p-3 text-ink">I&apos;ll need your name and a phone number or email. Our team will confirm a time with you.</p>
-            </div>
-            <figcaption className="border-t border-line px-5 py-3 text-xs text-body">A scripted example of a lead-qualification conversation, not a live AI system.</figcaption>
-          </figure>
+          <ChatMockup title="Kokila · Website assistant" subtitle="Replies from approved information" messages={leadChat} caption="A scripted example of a lead-qualification conversation, not a live AI system." />
         </div>
       </section>
 
@@ -265,10 +256,20 @@ export default function HomePage() {
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow="Manima products" title="Software we build and run ourselves." />
+            <SectionHeading eyebrow="Manima products" title="Software we *build and run* ourselves." />
             <Link href="/products" className="link-arrow">All products <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
-          <div data-stagger className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+            <div>
+              <p className="mb-3 text-sm font-semibold text-ink">Manima Hub <span className="font-normal text-body">· ERP and CRM</span></p>
+              <HubMockup />
+            </div>
+            <div>
+              <p className="mb-3 text-sm font-semibold text-ink">GYM OS <span className="font-normal text-body">· Gym management</span></p>
+              <GymMockup />
+            </div>
+          </div>
+          <div data-stagger className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
             {products.map((p) => (
               <Link key={p.slug} href={`/products/${p.slug}`} className="group card-hover flex flex-col bg-white p-7 hover:bg-orange-50">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-body">{p.category}</p>
@@ -287,7 +288,7 @@ export default function HomePage() {
       {/* Industries */}
       <section className="py-20 lg:py-28">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-          <SectionHeading eyebrow="Industries" title="Built for the way your sector works." intro="Common challenges, the services that address them, and the products that fit." />
+          <SectionHeading eyebrow="Industries" title="Built for the way *your sector* works." intro="Common challenges, the services that address them, and the products that fit." />
           <ul className="grid border-t border-line sm:grid-cols-2">
             {industries.map((ind) => (
               <li key={ind.slug} className="border-b border-line sm:odd:pr-6 sm:even:border-l sm:even:pl-6">
@@ -322,7 +323,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-navy-900 py-20 text-white lg:py-28">
         <div className="container-x">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange-200">How we deliver</p>
-          <h2 className="display mt-3 max-w-3xl text-[2rem] sm:text-[2.5rem]">A clear process from first conversation to support.</h2>
+          <h2 className="display mt-3 max-w-3xl text-[2rem] sm:text-[2.5rem]"><DropText text="A clear process from first conversation to *support.*" /></h2>
           <ol className="timeline relative mt-14 grid gap-8 pl-10 lg:grid-cols-6 lg:gap-6 lg:pl-0 lg:pt-12" data-draw>
             <span aria-hidden="true" className="draw-line absolute bottom-3 left-[11px] top-3 w-px bg-orange-200/60 lg:bottom-auto lg:left-3 lg:right-3 lg:top-[11px] lg:h-px lg:w-auto" />
             {processSteps.map(([t, d], i) => (
@@ -344,7 +345,7 @@ export default function HomePage() {
         <div className="container-x">
           <div className="max-w-3xl">
             <p className="eyebrow">Leadership</p>
-            <h2 id="founders-heading" className="display mt-3 text-[2rem] text-ink sm:text-[2.5rem]">Meet the Founders</h2>
+            <h2 id="founders-heading" className="display mt-3 text-[2rem] text-ink sm:text-[2.5rem]"><DropText text="Meet the *Founders*" /></h2>
             <p className="mt-5 text-lg leading-8 text-body">Manima is led by engineers who still design and build. You speak directly with the people responsible for your project.</p>
           </div>
           <div className="mt-12"><Founders /></div>
@@ -354,7 +355,7 @@ export default function HomePage() {
       {/* Training */}
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow="Training" title="Practical AI and software training." intro="Hands-on programmes for companies and colleges, taught by practising engineers." />
+          <SectionHeading eyebrow="Training" title="Practical AI and *software training.*" intro="Hands-on programmes for companies and colleges, taught by practising engineers." />
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line lg:grid-cols-2">
             {training.filter((t) => t.slug !== "ai-workshops").map((t) => (
               <div key={t.slug} className="bg-white p-8">
@@ -398,7 +399,7 @@ export default function HomePage() {
       <section className="bg-orange-50" aria-labelledby="final-cta">
         <div className="container-x grid gap-12 py-20 lg:grid-cols-[1fr_1.1fr] lg:py-24">
           <div>
-            <h2 id="final-cta" className="display text-[2.2rem] text-ink sm:text-[2.8rem]">Your Business Challenge. Our Technology Solution.</h2>
+            <h2 id="final-cta" className="display text-[2.2rem] text-ink sm:text-[2.8rem]"><DropText text="Your Business Challenge. *Our Technology Solution.*" /></h2>
             <p className="mt-5 text-lg leading-8 text-body">Tell us what you want to improve. We reply within one business day with questions or a suggested next step. No obligation.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link href="/submit-requirements" className="btn btn-primary">Submit Your Requirements</Link>
