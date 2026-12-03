@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     # Email (adapter selects SMTP when host is configured, otherwise logs only)
     smtp_host: str | None = None
     smtp_port: int = 587
+    smtp_ssl: bool | None = None  # None = auto (SSL on port 465, STARTTLS otherwise)
     smtp_user: str | None = None
     smtp_password: str | None = None
     smtp_from: str = "Manima AI-Tech Solutions <business@manima.co.in>"
