@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — Premium pass
+- Removed the illustrative pump-set Digital Twin screen.
+- Stronger hero (larger type, location chip, engineering-paper grid, navy practices panel), refined type scale and spacing, eyebrow rules, numbered problem rows, navy Digital Twin band, card hover lines, header shadow on scroll, premium inner-page heroes.
+
 ## 2026-12-03 — Indexing fix
 - The live build from `main` is always indexable. A leftover `NEXT_PUBLIC_NOINDEX=true` had made robots.txt block the whole site (`Disallow: /`), so Google could not crawl it.
 

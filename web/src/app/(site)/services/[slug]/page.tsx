@@ -8,7 +8,7 @@ import { Icon } from "@/components/Icon";
 import { RequirementForm, DigitalTwinForm } from "@/components/forms/Forms";
 import { ChatbotDemo } from "@/components/ChatbotDemo";
 import { ChatMockup } from "@/components/ChatMockup";
-import { HubMockup, TwinMockup } from "@/components/Mockups";
+import { HubMockup } from "@/components/Mockups";
 import { supportChat, assistantChat, voiceCall } from "@/content/demos";
 import { site, absoluteUrl } from "@/content/site";
 
@@ -227,21 +227,6 @@ function CloserLook({ slug }: { slug: string }) {
       title: "Every lead, *every follow-up*, in one place",
       intro: "Track enquiries from first contact to quotation and sale, so nothing is lost in inboxes and spreadsheets.",
       visual: <HubMockup />,
-    },
-    "digital-twin-development": {
-      title: "See the machine *without standing next to it*",
-      intro: "Live readings, trends and alerts from your equipment in one view. Monitoring and analysis first; control stays behind your safety systems.",
-      visual: <TwinMockup />,
-    },
-    "industry-4-0": {
-      title: "Plant data *people can act on*",
-      intro: "Connect machines, sensors and existing systems into dashboards and alerts that operations and maintenance teams use every day.",
-      visual: <TwinMockup />,
-    },
-    "iot-industrial-integration": {
-      title: "From sensor to *dashboard*, reliably",
-      intro: "Industrial protocols, gateways and data pipelines engineered so readings arrive complete, validated and on time.",
-      visual: <TwinMockup />,
     },
   };
   const look = looks[slug];

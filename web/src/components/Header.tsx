@@ -25,6 +25,13 @@ export function Header() {
   const navRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const onScroll = () => { document.documentElement.dataset.scrolled = String(window.scrollY > 8); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
     setOpen(null);
     setMobile(false);
   }, [pathname]);
@@ -50,7 +57,7 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-[2px]">
+    <header className="site-header sticky top-0 z-40 border-b border-line bg-white">
       <div className="hidden border-b border-line bg-mist lg:block">
         <div className="container-x flex h-9 items-center justify-between text-[0.8rem] text-body">
           <p>Software, AI and Digital Twin engineering from Hyderabad, India</p>
