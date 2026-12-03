@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
+import { blockIndexing } from "@/lib/indexing";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 const serif = Source_Serif_4({
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630, alt: "Manima AI-Tech Solutions" }],
   },
   twitter: { card: "summary_large_image" },
-  robots: process.env.NEXT_PUBLIC_NOINDEX === "true" ? { index: false, follow: false } : { index: true, follow: true },
+  robots: blockIndexing ? { index: false, follow: false } : { index: true, follow: true },
   formatDetection: { telephone: false },
 };
 

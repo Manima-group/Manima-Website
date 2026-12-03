@@ -35,7 +35,7 @@ Do not point www.manima.co.in at the new site until the founders approve. Steps 
 | `NODE_VERSION` | `22` |
 | `NEXT_PUBLIC_WEB3FORMS_KEY` | the key from step 1 |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.manima.co.in` |
-| `NEXT_PUBLIC_NOINDEX` | `true` (keep it until go-live) |
+| `NEXT_PUBLIC_NOINDEX` | optional: `true` keeps branch previews out of search. The live site built from `main` is always indexable, whatever this says |
 | `NEXT_PUBLIC_GA4_ID` or `NEXT_PUBLIC_GTM_ID` | optional, when you have one |
 
 5. Click **Save and Deploy**. After about 2–3 minutes you get a free address like `https://manima-website.pages.dev`.
@@ -61,7 +61,7 @@ Do not point www.manima.co.in at the new site until the founders approve. Steps 
    - Type: **Permanent (301)**, forward only (no masking).
 
    This keeps everything at GoDaddy. Cloudflare can only host the bare domain directly if the nameservers move to Cloudflare, which would put the email records at risk. Afterwards, check that both `http://manima.co.in` and `https://manima.co.in` redirect to www.
-4. In Cloudflare, change `NEXT_PUBLIC_NOINDEX` to `false`. Then go to **Deployments → Retry deployment** on the latest one, so Google is allowed to index the site.
+4. Make sure the latest production deployment (from `main`) has finished. Open https://www.manima.co.in/robots.txt: it must say `Allow: /` and list the sitemap. If it still says `Disallow: /`, go to **Deployments → Retry deployment** on the latest production deployment. (Since 3 December 2026, `main` builds ignore `NEXT_PUBLIC_NOINDEX`; you can delete that variable from Production.)
 5. Open https://www.manima.co.in and check for the padlock. HTTPS is issued automatically within a few minutes.
 
 ## 5. Get found on Google (the point of the site)

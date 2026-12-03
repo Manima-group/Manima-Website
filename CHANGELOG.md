@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 — Indexing fix
+- The live build from `main` is always indexable. A leftover `NEXT_PUBLIC_NOINDEX=true` had made robots.txt block the whole site (`Disallow: /`), so Google could not crawl it.
+
 ## 2026-12-03 — Premium motion and product visuals
 - Headings drop in word by word; key words are bold with an orange marker sweep.
 - Animated, labelled chat and call mockups (typing dots, messages appearing, replay) on the homepage, AI service pages and Kokila.
