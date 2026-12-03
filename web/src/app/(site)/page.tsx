@@ -9,6 +9,7 @@ import { FlowDiagram, twinFlow } from "@/components/Diagrams";
 import { QuickEnquiry } from "@/components/forms/QuickEnquiry";
 import { products, industries, faqs, publishedCaseStudies, clientLogos, training } from "@/content/company";
 import { site } from "@/content/site";
+import { services } from "@/content/services";
 
 export const metadata: Metadata = {
   title: { absolute: "Manima AI-Tech Solutions | Software, AI and Digital Twin Engineering, Hyderabad" },
@@ -42,6 +43,13 @@ const aiItems = [
   ["Generative AI", "RAG, knowledge assistants and structured document extraction.", "/services/generative-ai"],
   ["Predictive analytics", "Demand, inventory and maintenance forecasting from your history.", "/services/ai-ml-development"],
   ["Business automation", "Reports, documents and workflows that run without manual effort.", "/services/business-automation"],
+];
+
+const glance = [
+  { value: services.length, suffix: "", label: "Services across software, AI and Digital Twin" },
+  { value: products.length, suffix: "", label: "Software products of our own" },
+  { value: industries.length, suffix: "", label: "Industries we build for" },
+  { value: 11, suffix: "+", label: "Years of combined founder engineering experience (6+ and 5+)" },
 ];
 
 const processSteps = [
@@ -113,6 +121,24 @@ export default function HomePage() {
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-orange-700">WhatsApp</a>.
             </div>
           </aside>
+        </div>
+      </section>
+
+      {/* At a glance: true figures only, counted from the site content */}
+      <section aria-label="Manima at a glance" className="border-b border-line">
+        <div className="container-x">
+          <ul className="grid grid-cols-2 lg:grid-cols-4" data-draw>
+            {glance.map((g, i) => (
+              <li key={g.label} className={`group py-8 pr-4 sm:py-10 ${i % 2 === 1 ? "border-l border-line pl-5 sm:pl-8" : ""} ${i >= 2 ? "border-t border-line lg:border-t-0" : ""} ${i === 2 ? "lg:border-l lg:pl-8" : ""}`} style={{ ["--i" as string]: i }}>
+                <p className="display text-[2.6rem] leading-none text-ink sm:text-[3.2rem]">
+                  <span className="stat-num" data-count={g.value}>{g.value}</span>
+                  {g.suffix && <span className="text-orange-700">{g.suffix}</span>}
+                </p>
+                <span aria-hidden="true" className="stat-line mt-4 block h-0.5 w-10 bg-orange-600 transition-[width] duration-300 group-hover:w-16" />
+                <p className="mt-3 text-[0.92rem] leading-6 text-body">{g.label}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -297,11 +323,15 @@ export default function HomePage() {
         <div className="container-x">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange-200">How we deliver</p>
           <h2 className="display mt-3 max-w-3xl text-[2rem] sm:text-[2.5rem]">A clear process from first conversation to support.</h2>
-          <ol className="mt-14 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-6">
+          <ol className="timeline relative mt-14 grid gap-8 pl-10 lg:grid-cols-6 lg:gap-6 lg:pl-0 lg:pt-12" data-draw>
+            <span aria-hidden="true" className="draw-line absolute bottom-3 left-[11px] top-3 w-px bg-orange-200/60 lg:bottom-auto lg:left-3 lg:right-3 lg:top-[11px] lg:h-px lg:w-auto" />
             {processSteps.map(([t, d], i) => (
-              <li key={t} className="bg-navy-900 p-6 lg:px-5">
+              <li key={t} className="group relative" style={{ ["--i" as string]: i }}>
+                <span aria-hidden="true" className="timeline-dot absolute -left-10 top-0.5 flex h-6 w-6 items-center justify-center rounded-full border border-orange-200 bg-navy-900 lg:-top-12 lg:left-0">
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange-200" />
+                </span>
                 <span className="font-mono text-xs text-orange-200">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-3 text-lg font-bold">{t}</h3>
+                <h3 className="mt-2 text-lg font-bold transition-colors group-hover:text-orange-200">{t}</h3>
                 <p className="mt-2 text-[0.95rem] leading-6 text-white/75">{d}</p>
               </li>
             ))}
