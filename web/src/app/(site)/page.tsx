@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { SectionHeading, CheckList, IllustrativeNote, JsonLd, DropText } from "@/components/ui";
 import { ChatMockup } from "@/components/ChatMockup";
-import { HubMockup, GymMockup, TwinMockup } from "@/components/Mockups";
+import { HubMockup, GymMockup } from "@/components/Mockups";
 import { leadChat } from "@/content/demos";
 import { Founders } from "@/components/Founders";
 import { Testimonials } from "@/components/Testimonials";
@@ -69,14 +69,18 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-line">
-        <div className="container-x grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
+      <section className="relative overflow-hidden border-b border-line">
+        <div aria-hidden="true" className="blueprint" />
+        <div className="container-x relative grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr] lg:gap-20 lg:py-28">
           <div className="hero-rise">
-            <p className="eyebrow">Software Engineering, Artificial Intelligence &amp; Digital Transformation</p>
-            <h1 className="display mt-5 text-[2.6rem] text-ink sm:text-[3.6rem] lg:text-[4.1rem]">
+            <p className="inline-flex items-center gap-2 border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-orange-600" />
+              Hyderabad, India · Software, AI and Digital Transformation
+            </p>
+            <h1 className="display mt-7 text-[2.75rem] text-ink sm:text-[3.9rem] lg:text-[4.75rem]">
               <DropText text="Engineering Technology." /> <span className="text-orange-700"><DropText text="*Solving Business Problems.*" start={2} /></span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-body">
+            <p className="lede mt-7 max-w-2xl">
               Manima AI-Tech Solutions helps businesses <strong className="em-strong">build intelligent software</strong>, <strong className="em-strong">automate operations</strong> and <strong className="em-strong">connect physical and digital environments</strong> through custom applications, AI/ML, Digital Twin technologies and enterprise integrations.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -101,27 +105,27 @@ export default function HomePage() {
             </dl>
           </div>
 
-          <aside aria-label="What we build" className="hero-aside self-start border border-line bg-white">
-            <div className="flex items-center justify-between border-b border-line bg-mist px-6 py-4">
-              <p className="text-sm font-semibold text-ink">What we build</p>
-              <span className="font-mono text-xs text-body">06 practices</span>
+          <aside aria-label="What we build" className="hero-aside on-dark self-start bg-navy-900 text-white mock">
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+              <p className="text-sm font-semibold text-white">What we build</p>
+              <span className="font-mono text-xs text-orange-200">06 practices</span>
             </div>
             <ul>
               {divisions.map((d) => (
-                <li key={d.n} className="border-b border-line last:border-b-0">
-                  <Link href={d.href} className="group flex items-start gap-4 px-6 py-4 hover:bg-orange-50">
-                    <span className="font-mono text-xs text-body pt-1">{d.n}</span>
+                <li key={d.n} className="border-b border-white/10 last:border-b-0">
+                  <Link href={d.href} className="group flex items-start gap-4 px-6 py-4 hover:bg-white/5">
+                    <span className="card-index !text-orange-500 pt-0.5">{d.n}</span>
                     <span className="flex-1">
-                      <span className="block font-semibold text-ink group-hover:text-orange-700">{d.title}</span>
+                      <span className="block font-semibold text-white group-hover:text-orange-200">{d.title}</span>
                     </span>
-                    <Icon name="arrow" className="mt-1 h-4 w-4 text-slate-400 group-hover:text-orange-700" />
+                    <Icon name="arrow" className="mt-1 h-4 w-4 text-white/40 group-hover:text-orange-500" />
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="border-t border-line bg-mist px-6 py-5 text-sm text-body">
-              Prefer to talk first? Call <a href={site.phoneHref} className="font-semibold text-ink hover:text-orange-700">{site.phone}</a> or message us on{" "}
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:text-orange-700">WhatsApp</a>.
+            <div className="border-t border-white/10 bg-white/5 px-6 py-5 text-sm text-white/75">
+              Prefer to talk first? Call <a href={site.phoneHref} className="font-semibold text-white hover:text-orange-200">{site.phone}</a> or message us on{" "}
+              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-white hover:text-orange-200">WhatsApp</a>.
             </div>
           </aside>
         </div>
@@ -157,14 +161,17 @@ export default function HomePage() {
       )}
 
       {/* Business challenges */}
-      <section className="py-20 lg:py-28">
+      <section className="py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Business problems we solve" title="Most technology problems are *business problems* first." intro="We start with what is slowing the business down, then choose the technology. Here are the situations we are asked to fix most often." />
           <div className="mt-14 grid border-t border-line lg:grid-cols-2">
             {challenges.map(([problem, solution], i) => (
-              <div key={problem} className={`grid gap-2 border-b border-line py-7 sm:grid-cols-[1fr_1fr] sm:gap-8 ${i % 2 === 0 ? "lg:pr-10" : "lg:border-l lg:pl-10"}`}>
-                <p className="font-semibold text-ink">{problem}</p>
-                <p className="text-body"><span className="sr-only">Solution: </span>{solution}</p>
+              <div key={problem} className={`group grid grid-cols-[auto_1fr] gap-x-5 border-b border-line py-8 transition-colors duration-300 hover:bg-orange-50/60 ${i % 2 === 0 ? "lg:pr-10" : "lg:border-l lg:pl-10"}`}>
+                <span className="card-index pt-0.5">{String(i + 1).padStart(2, "0")}</span>
+                <div className="grid gap-2 sm:grid-cols-[1fr_1fr] sm:gap-8">
+                  <p className="font-semibold text-ink">{problem}</p>
+                  <p className="flex gap-2 text-body"><Icon name="arrow" className="mt-1.5 h-4 w-4 flex-none text-orange-700 transition-transform duration-300 group-hover:translate-x-1" /><span><span className="sr-only">Solution: </span>{solution}</span></p>
+                </div>
               </div>
             ))}
           </div>
@@ -172,7 +179,7 @@ export default function HomePage() {
       </section>
 
       {/* Divisions */}
-      <section className="border-y border-line bg-mist py-20 lg:py-28">
+      <section className="border-y border-line bg-mist py-24 lg:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading eyebrow="Our divisions" title="Six practices, *one engineering team.*" />
@@ -180,10 +187,10 @@ export default function HomePage() {
           </div>
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {divisions.map((d) => (
-              <Link key={d.n} href={d.href} className="group card-hover flex flex-col bg-white p-8 hover:bg-orange-50">
+              <Link key={d.n} href={d.href} className="group card-hover flex flex-col bg-white p-8 lg:p-10">
                 <div className="flex items-center justify-between">
-                  <Icon name={d.icon} className="h-7 w-7 text-orange-700" />
-                  <span className="font-mono text-xs text-body">{d.n}</span>
+                  <span className="flex h-12 w-12 items-center justify-center border border-orange-200 bg-orange-50 text-orange-700 transition-colors duration-300 group-hover:border-orange-700 group-hover:bg-orange-700 group-hover:text-white"><Icon name={d.icon} className="h-6 w-6" /></span>
+                  <span className="card-index">{d.n}</span>
                 </div>
                 <h3 className="mt-8 text-xl font-bold text-ink group-hover:text-orange-700">{d.title}</h3>
                 <p className="mt-3 flex-1 leading-7 text-body">{d.text}</p>
@@ -195,35 +202,34 @@ export default function HomePage() {
       </section>
 
       {/* Digital Twin */}
-      <section className="py-20 lg:py-28">
+      <section className="on-dark relative overflow-hidden bg-navy-900 py-24 text-white lg:py-32">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <SectionHeading eyebrow="Digital Twin and Industry 4.0" title="Bridging the *Physical and Digital* Worlds" />
-            <div className="text-lg leading-8 text-body">
+            <div className="lede">
               <p>
-                A digital twin is a <strong className="em-strong">digital representation of a physical asset</strong>, machine or process that uses operational data to reflect its state, so teams can <strong className="em-strong">monitor, analyse and simulate</strong> without standing next to the equipment.
+                A digital twin is a <strong className="font-semibold text-white">digital representation of a physical asset</strong>, machine or process that uses operational data to reflect its state, so teams can <strong className="font-semibold text-white">monitor, analyse and simulate</strong> without standing next to the equipment.
               </p>
               <p className="mt-4">
                 Manima builds the software layer: data integration, backend services, APIs, dashboards and the connection to 3D or VR environments.
               </p>
             </div>
           </div>
-          <div className="mt-14"><TwinMockup /></div>
-          <div className="mt-8 border border-line bg-mist p-4 sm:p-8">
-            <FlowDiagram nodes={twinFlow} label="How data flows from a physical asset to its digital twin" />
-            <p className="mt-6 text-sm leading-6 text-body">
+          <div className="mt-16 border border-white/10 bg-white/[0.04] p-4 sm:p-8">
+            <div className="text-ink"><FlowDiagram nodes={twinFlow} label="How data flows from a physical asset to its digital twin" /></div>
+            <p className="mt-6 text-sm leading-6 text-white/70">
               Control of physical machinery always remains behind industrial safety systems, engineering validation and vendor-approved interfaces. Hardware, PLC programming and safety controls are delivered with qualified specialist partners.
             </p>
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/services/digital-twin-development" className="btn btn-primary">Discuss Your Digital Twin Project</Link>
-            <Link href="/services/industry-4-0" className="btn btn-secondary">Industry 4.0 software</Link>
+            <Link href="/services/industry-4-0" className="btn btn-ghost-light">Industry 4.0 software</Link>
           </div>
         </div>
       </section>
 
       {/* AI */}
-      <section className="border-y border-line bg-mist py-20 lg:py-28">
+      <section className="border-y border-line bg-mist py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Artificial intelligence" title="Intelligence *Built Into* Your Business" intro="AI is most valuable when it sits inside the software people already use. We engineer AI features as reliable, tested services, not experiments." />
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
@@ -238,7 +244,7 @@ export default function HomePage() {
       </section>
 
       {/* Chatbots and automation */}
-      <section className="py-20 lg:py-28">
+      <section className="py-24 lg:py-32">
         <div className="container-x grid gap-14 lg:grid-cols-2 lg:items-start">
           <div>
             <SectionHeading eyebrow="AI chatbots and automation" title="Answer customers faster. *Capture every enquiry.*" intro="Chatbots and voice agents that respond from your approved information, collect the details your team needs and hand over to a person when the conversation calls for it." />
@@ -253,7 +259,7 @@ export default function HomePage() {
       </section>
 
       {/* Products */}
-      <section className="border-y border-line bg-mist py-20 lg:py-28">
+      <section className="border-y border-line bg-mist py-24 lg:py-32">
         <div className="container-x">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading eyebrow="Manima products" title="Software we *build and run* ourselves." />
@@ -286,7 +292,7 @@ export default function HomePage() {
       </section>
 
       {/* Industries */}
-      <section className="py-20 lg:py-28">
+      <section className="py-24 lg:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <SectionHeading eyebrow="Industries" title="Built for the way *your sector* works." intro="Common challenges, the services that address them, and the products that fit." />
           <ul className="grid border-t border-line sm:grid-cols-2">
@@ -341,7 +347,7 @@ export default function HomePage() {
       </section>
 
       {/* Founders */}
-      <section className="py-20 lg:py-28" aria-labelledby="founders-heading">
+      <section className="py-24 lg:py-32" aria-labelledby="founders-heading">
         <div className="container-x">
           <div className="max-w-3xl">
             <p className="eyebrow">Leadership</p>
@@ -353,7 +359,7 @@ export default function HomePage() {
       </section>
 
       {/* Training */}
-      <section className="border-y border-line bg-mist py-20 lg:py-28">
+      <section className="border-y border-line bg-mist py-24 lg:py-32">
         <div className="container-x">
           <SectionHeading eyebrow="Training" title="Practical AI and *software training.*" intro="Hands-on programmes for companies and colleges, taught by practising engineers." />
           <div data-stagger className="mt-14 grid gap-px border border-line bg-line lg:grid-cols-2">
@@ -377,7 +383,7 @@ export default function HomePage() {
       <Testimonials />
 
       {/* FAQ */}
-      <section className="py-20 lg:py-28">
+      <section className="py-24 lg:py-32">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading eyebrow="Questions" title="Frequently asked questions" />
           <div className="border-t border-line">

@@ -7,8 +7,8 @@ export function SectionHeading({ eyebrow, title, intro, as: H = "h2", align = "l
   return (
     <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <H className={`display mt-3 text-ink ${H === "h1" ? "text-[2.4rem] sm:text-5xl lg:text-[3.6rem]" : "text-[2rem] sm:text-[2.5rem]"}`}><DropText text={title} /></H>
-      {intro && <p className="mt-5 text-lg leading-8 text-body">{intro}</p>}
+      <H className={`display mt-4 text-ink ${H === "h1" ? "text-[2.5rem] sm:text-[3.25rem] lg:text-[4rem]" : "text-[2.1rem] sm:text-[2.6rem] lg:text-[3rem]"}`}><DropText text={title} /></H>
+      {intro && <p className="lede mt-6 max-w-2xl">{intro}</p>}
     </div>
   );
 }
@@ -78,8 +78,10 @@ export function Breadcrumbs({ items }: { items: { label: string; href: string }[
 
 export function PageHero({ eyebrow, title, intro, crumbs, children }: { eyebrow?: string; title: string; intro?: string; crumbs: { label: string; href: string }[]; children?: React.ReactNode }) {
   return (
-    <section className="border-b border-line bg-mist">
-      <div className="container-x py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden border-b border-line bg-mist">
+      <div aria-hidden="true" className="blueprint" />
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-orange-600" />
+      <div className="container-x relative py-14 sm:py-20 lg:py-24">
         <Breadcrumbs items={crumbs} />
         <div className="mt-8">
           <SectionHeading as="h1" eyebrow={eyebrow} title={title} intro={intro} />
