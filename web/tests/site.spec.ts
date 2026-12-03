@@ -150,3 +150,34 @@ test("at-a-glance counters render the true figures in the HTML", async ({ reques
   const html = await (await request.get("/")).text();
   for (const n of ["17", "4", "10", "11"]) expect(html).toContain(`data-count="${n}"`);
 });
+
+test("animated headings keep their full text for search engines and screen readers", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Engineering Technology. Solving Business Problems.");
+  await expect(page.getByRole("heading", { name: "Bridging the Physical and Digital Worlds" })).toBeVisible();
+  // No stray markup characters from the highlight syntax
+  expect(await page.locator("h1, h2").allTextContents()).not.toContainEqual(expect.stringContaining("*"));
+});
+
+test("chat and product mockups are labelled, and complete for reduced-motion visitors", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const chat = page.locator("figure", { hasText: "Kokila · Website assistant" });
+  await chat.scrollIntoViewIfNeeded();
+  await expect(chat.getByText("Scripted demonstration")).toBeVisible();
+  await expect(chat.locator('[data-state="hidden"]')).toHaveCount(0);
+  await expect(chat.getByText("A demo, please.")).toBeVisible();
+  const drop = page.locator(".drop-word > span").first();
+  expect(await drop.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await expect(page.getByText("Illustrative screen with sample data").first()).toBeVisible();
+  await ctx.close();
+});
+
+test("chat mockup plays its conversation when scrolled into view", async ({ page }) => {
+  await page.goto("/");
+  const chat = page.locator("figure", { hasText: "Kokila · Website assistant" });
+  await chat.scrollIntoViewIfNeeded();
+  await expect(chat.locator('[data-state="hidden"]')).toHaveCount(0, { timeout: 15000 });
+  await expect(chat.getByRole("button", { name: "Replay" })).toBeVisible();
+});

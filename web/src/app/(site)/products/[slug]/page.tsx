@@ -4,6 +4,9 @@ import { products, getProduct } from "@/content/company";
 import { PageHero, SectionHeading, CheckList, JsonLd } from "@/components/ui";
 import { DemoForm } from "@/components/forms/Forms";
 import { site, absoluteUrl } from "@/content/site";
+import { ChatMockup } from "@/components/ChatMockup";
+import { HubMockup, GymMockup } from "@/components/Mockups";
+import { voiceCall, assistantChat } from "@/content/demos";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -25,6 +28,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <a href="#demo" className="btn btn-primary">{p.cta}</a>
         {soon && <span className="inline-flex items-center rounded-[3px] border border-orange-200 bg-white px-3 text-sm font-semibold text-orange-700">Coming soon</span>}
       </PageHero>
+
+      {p.slug !== "manima-one" && (
+        <section className="border-b border-line py-16 lg:py-24">
+          <div className="container-x">
+            <SectionHeading eyebrow="A closer look" title={`Inside *${p.name}*`} intro="An illustrative look at the product. The demo walks you through the real screens with your own use case." />
+            <div className={`mt-10 grid gap-8 ${p.slug === "kokila" ? "lg:grid-cols-2" : "lg:max-w-4xl"}`}>
+              {p.slug === "kokila" && (
+                <>
+                  <ChatMockup variant="voice" title="Kokila Voice · Outbound call" subtitle="Appointment assistance" messages={voiceCall} caption="A scripted example of a call transcript, not a live AI system." />
+                  <ChatMockup title="Kokila Business Assistant" subtitle="Connected to sales data" messages={assistantChat} caption="A scripted example of the business assistant, not a live AI system." />
+                </>
+              )}
+              {p.slug === "manima-hub" && <HubMockup />}
+              {p.slug === "gym-os" && <GymMockup />}
+            </div>
+          </div>
+        </section>
+      )}
 
       {p.groups.length > 0 && (
         <section className="py-16 lg:py-24">

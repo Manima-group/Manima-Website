@@ -8,6 +8,7 @@ On 3 December 2026 the founders chose a **static, SEO-first website** with no ba
 | Area | Status | Notes |
 |---|---|---|
 | Brand assets, design system | Completed | `docs/DESIGN_SYSTEM.md` |
+| Motion, mobile layout, product and chat mockups | Completed | Mockups use sample data and are labelled illustrative or scripted; swap in real product screenshots when available |
 | Homepage, navigation, mega menu, mobile menu | Completed | Client logos, case studies and testimonials render only when approved content exists |
 | 17 service, 10 industry, 3 training pages; About, Contact, Careers | Completed | |
 | 4 product pages | Completed / Requires Content Approval | Founders must confirm which capabilities are live |
@@ -23,7 +24,7 @@ On 3 December 2026 the founders chose a **static, SEO-first website** with no ba
 | Lead database, admin dashboard, CRM sync, file uploads | Removed (2026-12-03) | In git history if needed later |
 
 ## Test results (actual)
-See `docs/TESTING_REPORT.md`. Static export builds, and browser tests pass: 13 passed, 1 skipped by design.
+See `docs/TESTING_REPORT.md`. Static export builds, and browser tests pass: 29 passed, 1 skipped by design (3 December 2026).
 
 ## Next steps
 1. Create the Web3Forms key and the Cloudflare Pages project; review the free `pages.dev` preview.

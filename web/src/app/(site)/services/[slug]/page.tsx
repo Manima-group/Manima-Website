@@ -7,6 +7,9 @@ import { FlowDiagram, aiLifecycle, chatbotFlow, twinFlow, twinControlFlow } from
 import { Icon } from "@/components/Icon";
 import { RequirementForm, DigitalTwinForm } from "@/components/forms/Forms";
 import { ChatbotDemo } from "@/components/ChatbotDemo";
+import { ChatMockup } from "@/components/ChatMockup";
+import { HubMockup, TwinMockup } from "@/components/Mockups";
+import { supportChat, assistantChat, voiceCall } from "@/content/demos";
 import { site, absoluteUrl } from "@/content/site";
 
 export function generateStaticParams() {
@@ -66,6 +69,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="mt-10"><CheckList cols={3} items={s.offerings} /></div>
         </div>
       </section>
+
+      <CloserLook slug={s.slug} />
 
       {isTwin && <TwinDetails />}
       {isAi && (
@@ -182,6 +187,72 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         }}
       />
     </>
+  );
+}
+
+/** A visual for the services where one helps explain the result. Scripted or sample data, labelled as such. */
+function CloserLook({ slug }: { slug: string }) {
+  const looks: Record<string, { title: string; intro: string; visual: React.ReactNode }> = {
+    "ai-chatbot-development": {
+      title: "Helpful answers, and a *clean handover* to your team",
+      intro: "A chatbot should answer what it can from approved information, collect the details your team needs, and pass the conversation to a person when it should.",
+      visual: <ChatMockup title="Website assistant" subtitle="Orders, delivery and returns" messages={supportChat} caption="A scripted example of a support conversation with human handover, not a live AI system." />,
+    },
+    "ai-voice-agents": {
+      title: "Calls answered, *appointments booked*",
+      intro: "Voice agents handle routine calls in natural conversation and leave a clear record for your team.",
+      visual: <ChatMockup variant="voice" title="Kokila Voice · Outbound call" subtitle="Appointment assistance" messages={voiceCall} caption="A scripted example of an appointment call transcript, not a live AI system." />,
+    },
+    "ai-ml-development": {
+      title: "AI that works *inside your business data*",
+      intro: "Ask a question in plain language and get an answer from your own systems, with actions that wait for your approval.",
+      visual: <ChatMockup title="Business assistant" subtitle="Connected to sales data" messages={assistantChat} caption="A scripted example of a business assistant, not a live AI system." />,
+    },
+    "generative-ai": {
+      title: "Generative AI with *a person in control*",
+      intro: "Drafts, summaries and answers grounded in your own information, reviewed before anything leaves the business.",
+      visual: <ChatMockup title="Business assistant" subtitle="Connected to sales data" messages={assistantChat} caption="A scripted example of a business assistant, not a live AI system." />,
+    },
+    "ai-agents": {
+      title: "Agents that act, *only where you allow*",
+      intro: "An agent can look things up and prepare work across your systems. Anything that matters waits for a person to approve it.",
+      visual: <ChatMockup title="Operations agent" subtitle="Approved actions only" messages={assistantChat} caption="A scripted example of an agent workflow, not a live AI system." />,
+    },
+    "erp-development": {
+      title: "Sales, stock and reporting *on one screen*",
+      intro: "ERP and CRM software built around how your team already works, so everyone reads from the same numbers.",
+      visual: <HubMockup />,
+    },
+    "crm-development": {
+      title: "Every lead, *every follow-up*, in one place",
+      intro: "Track enquiries from first contact to quotation and sale, so nothing is lost in inboxes and spreadsheets.",
+      visual: <HubMockup />,
+    },
+    "digital-twin-development": {
+      title: "See the machine *without standing next to it*",
+      intro: "Live readings, trends and alerts from your equipment in one view. Monitoring and analysis first; control stays behind your safety systems.",
+      visual: <TwinMockup />,
+    },
+    "industry-4-0": {
+      title: "Plant data *people can act on*",
+      intro: "Connect machines, sensors and existing systems into dashboards and alerts that operations and maintenance teams use every day.",
+      visual: <TwinMockup />,
+    },
+    "iot-industrial-integration": {
+      title: "From sensor to *dashboard*, reliably",
+      intro: "Industrial protocols, gateways and data pipelines engineered so readings arrive complete, validated and on time.",
+      visual: <TwinMockup />,
+    },
+  };
+  const look = looks[slug];
+  if (!look) return null;
+  return (
+    <section className="border-t border-line py-16 lg:py-24">
+      <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
+        <SectionHeading eyebrow="A closer look" title={look.title} intro={look.intro} />
+        <div className="min-w-0">{look.visual}</div>
+      </div>
+    </section>
   );
 }
 

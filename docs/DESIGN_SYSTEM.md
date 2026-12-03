@@ -4,8 +4,10 @@ Direction: modern yet classic, editorial, professional. White and orange dominat
 - **Hover and press:** buttons lift 1px with a soft shadow and press in (scale 0.98); arrows nudge right; text links draw an underline from the left; hairline cards tint and show a 2px orange base line, and press in slightly; founder photos zoom 3.5% on hover.
 - **Navigation:** the active or hovered nav item gets an underline; dropdown and mobile menus fade and drop in (200 ms).
 - **Page:** the hero rises gently on load (transform only, so content is never hidden); sections below the fold fade up as they scroll into view, and grid items stagger. Sections already on screen are never hidden, and nothing is hidden without JavaScript.
+- **Headings:** words drop in from above behind a clip mask (60 ms apart). Wrap key words in `*asterisks*` in a `SectionHeading` title (or use `<DropText>`) to make them bold (serif 600) with an orange-200 marker that sweeps in underneath. Use one highlight per heading at most. Body copy can use `<strong className="em-strong">` for two or three key phrases.
+- **Visuals:** no stock photos or AI/robot art. Product screens are built in HTML/SVG (`components/Mockups.tsx`: Manima Hub, GYM OS, Digital Twin monitoring) and always captioned "Illustrative screen with sample data". Chat and call mockups (`components/ChatMockup.tsx`, scripts in `content/demos.ts`) play once when scrolled into view with typing dots, show a Replay link, and are always labelled "Scripted demonstration". Bars grow, lines draw and numbers count once. The Digital Twin view is labelled read-only monitoring.
 - **FAQ:** answers expand smoothly where the browser supports it.
-- **Easing:** `--ease-out` (cubic-bezier(0.22, 1, 0.36, 1)), 150–700 ms. No bounce, parallax, glow or looping animation.
+- **Easing:** `--ease-out` (cubic-bezier(0.22, 1, 0.36, 1)), 150–700 ms. No bounce, parallax, glow or looping animation (the only repeat is the typing dots while a scripted message is "being typed").
 - **Quick contact:** WhatsApp, Call and Email on every page; a slim stack on the right edge on desktop with labels that slide out, and a bottom bar on mobile. It steps aside while the cookie banner or mobile menu is open.
 
 ## Colour tokens (`web/src/app/globals.css`)

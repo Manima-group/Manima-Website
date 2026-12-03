@@ -276,6 +276,57 @@
   .js-motion [data-draw]:not([data-drawn]) .stat-line { transform: scaleX(0); }
 }
 
+/* Headings: words drop in from above, then key words get a bold orange marker sweep.
+   Final state is the default; the keyframes only describe where each word starts. */
+@layer components {
+  .drop-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .drop-word > span { display: inline-block; animation: word-drop 800ms var(--ease-out) both; animation-delay: calc(var(--w, 0) * 60ms + 60ms); }
+  @keyframes word-drop { from { transform: translateY(-110%); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+  .hl {
+    font-weight: 600;
+    color: inherit;
+    background-image: linear-gradient(var(--color-orange-200), var(--color-orange-200));
+    background-repeat: no-repeat;
+    background-position: 0 86%;
+    background-size: 100% 0.3em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: hl-sweep 900ms var(--ease-out) both;
+    animation-delay: calc(var(--hl, 0) * 60ms + 520ms);
+  }
+  @keyframes hl-sweep { from { background-size: 0% 0.3em; } to { background-size: 100% 0.3em; } }
+  /* Dark sections use a deeper marker so white text stays readable */
+  .bg-navy-900 .hl { background-image: linear-gradient(rgba(234, 88, 12, 0.55), rgba(234, 88, 12, 0.55)); }
+  /* Sections waiting to scroll into view hold their headings until they are revealed */
+  [data-reveal="pending"] :is(.drop-word > span, .hl) { animation: none; }
+
+  /* Bold inline emphasis in body copy */
+  .em-strong { font-weight: 700; color: var(--color-ink); }
+
+  /* Product and interface mockups (illustrative screens built in HTML/SVG) */
+  .mock { box-shadow: 0 30px 60px -40px rgba(31, 45, 77, 0.45); }
+  .mock-bar { transform-origin: bottom; transition: transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms + 150ms); }
+  .js-motion [data-draw]:not([data-drawn]) .mock-bar { transform: scaleY(0); }
+  .mock-line { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1600ms var(--ease-out) 200ms; }
+  .js-motion [data-draw]:not([data-drawn]) .mock-line { stroke-dashoffset: 1; }
+  .mock-fade { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 300ms); }
+  .js-motion [data-draw]:not([data-drawn]) .mock-fade { opacity: 0; transform: translateY(6px); }
+  .mock-row { transition: background-color 180ms var(--ease-out); }
+  .mock-row:hover { background-color: var(--color-orange-50); }
+  .mock-tile { transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out); }
+  .mock-tile:hover { border-color: var(--color-orange-600); transform: translateY(-2px); }
+
+  /* Chat mockup */
+  .chat-in { animation: stagger-in 400ms var(--ease-out) both; }
+  .chat-msg { transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out); }
+  .chat-msg[data-state="hidden"] { opacity: 0; transform: translateY(8px); }
+  .chat-typing { position: absolute; left: 0; top: 0; }
+  .chat-typing span { display: inline-block; width: 6px; height: 6px; border-radius: 9999px; background: var(--color-body); animation: typing 900ms ease-in-out infinite; }
+  .chat-typing span:nth-child(2) { animation-delay: 150ms; }
+  .chat-typing span:nth-child(3) { animation-delay: 300ms; }
+  @keyframes typing { 0%, 60%, 100% { opacity: 0.3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+}
+
 /* Quick contact */
 @layer components {
   .quick-contact-item { transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
@@ -295,6 +346,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drop-word > span, .hl, .chat-typing span { animation: none !important; }
+  .mock-tile:hover { transform: none; }
   [data-reveal="pending"] { opacity: 1; transform: none; }
   .flow-node:hover { transform: none; }
   .btn:hover, a.group:active, .card-hover:active, .btn:active { transform: none; }
