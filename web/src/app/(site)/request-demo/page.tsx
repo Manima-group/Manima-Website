@@ -9,14 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/request-demo" },
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ product?: string }> }) {
-  const { product } = await searchParams;
+export default function Page() {
   return (
     <>
       <PageHero eyebrow="Demo" title="Request a product demo" crumbs={[{ label: "Request a Demo", href: "/request-demo" }]} />
       <section className="py-16 lg:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.7fr_1fr]">
-          <div className="border border-line p-6 sm:p-10"><DemoForm product={product} /></div>
+          <div className="border border-line p-6 sm:p-10"><DemoForm /></div>
           <RequirementsAside />
         </div>
       </section>

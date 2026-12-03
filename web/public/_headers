@@ -1,0 +1,15 @@
+# Cloudflare Pages response headers (static hosting; see docs/GO_LIVE.md).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Keep Cloudflare preview deployments out of search results.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

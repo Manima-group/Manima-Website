@@ -2,11 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
-import { submitLead, newIdempotencyKey } from "@/lib/submit";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { submitLead } from "@/lib/submit";
 import { track } from "@/lib/analytics";
-import { ALLOWED_UPLOADS, EMAIL_RE, MAX_UPLOAD_MB, MAX_UPLOADS, PHONE_RE } from "@/lib/forms";
-import { Turnstile } from "./Turnstile";
+import { EMAIL_RE, PHONE_RE } from "@/lib/forms";
+import { site } from "@/content/site";
 
 export type Field = {
   name: string;
@@ -27,23 +27,33 @@ type Props = {
   sections: Section[];
   submitLabel: string;
   initial?: Record<string, string>;
-  allowFiles?: boolean;
+  /** Query-string parameters that pre-fill a field, e.g. { service: "service_interest" }. */
+  prefillFromQuery?: Record<string, string>;
   requireContact?: "email_or_phone" | "email_and_phone";
 };
 
-export function LeadForm({ formType, sections, submitLabel, initial = {}, allowFiles = false, requireContact = "email_or_phone" }: Props) {
+export function LeadForm({ formType, sections, submitLabel, initial = {}, prefillFromQuery, requireContact = "email_or_phone" }: Props) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, string>>(initial);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [files, setFiles] = useState<File[]>([]);
   const [consent, setConsent] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [message, setMessage] = useState("");
-  const [token, setToken] = useState("");
   const started = useRef(false);
-  const idem = useRef(newIdempotencyKey());
   const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!prefillFromQuery) return;
+    const params = new URLSearchParams(window.location.search);
+    const found: Record<string, string> = {};
+    for (const [param, field] of Object.entries(prefillFromQuery)) {
+      const v = params.get(param);
+      if (v) found[field] = v.slice(0, 200);
+    }
+    if (Object.keys(found).length) setValues((prev) => ({ ...prev, ...found }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const visibleFields = useMemo(
     () => sections.filter((s) => !s.showIf || s.showIf(values)).flatMap((s) => s.fields.filter((f) => !f.showIf || f.showIf(values))),
@@ -79,12 +89,6 @@ export function LeadForm({ formType, sections, submitLabel, initial = {}, allowF
       if (!phone) e.phone = "Phone is required.";
     }
     if (!consent) e.consent = "Please confirm we may contact you about this enquiry.";
-    for (const f of files) {
-      const ext = f.name.slice(f.name.lastIndexOf(".")).toLowerCase();
-      if (!ALLOWED_UPLOADS.includes(ext)) e.files = `${f.name}: file type not allowed.`;
-      else if (f.size > MAX_UPLOAD_MB * 1024 * 1024) e.files = `${f.name} is larger than ${MAX_UPLOAD_MB} MB.`;
-    }
-    if (files.length > MAX_UPLOADS) e.files = `Attach up to ${MAX_UPLOADS} files.`;
     return e;
   };
 
@@ -102,20 +106,22 @@ export function LeadForm({ formType, sections, submitLabel, initial = {}, allowF
     }
     setStatus("sending");
     setMessage("");
-    const data: Record<string, unknown> = {};
-    for (const f of visibleFields) if (values[f.name]?.trim()) data[f.name] = values[f.name].trim();
-    data.consent_contact = consent;
-    data.consent_marketing = marketing;
-    data.website = values.website || ""; // honeypot
-    data.captcha_token = token;
-    const res = await submitLead(formType, data, files, idem.current);
+    const fields: Record<string, string> = {};
+    for (const f of visibleFields) if (values[f.name]?.trim()) fields[f.label] = values[f.name].trim();
+    if (values.form_source) fields["Enquiry location"] = values.form_source;
+    fields["Agreed to be contacted"] = consent ? "Yes" : "No";
+    fields["Wants newsletter"] = marketing ? "Yes" : "No";
+    const res = await submitLead(formType, fields, {
+      email: (values.email || "").trim() || undefined,
+      name: (values.name || "").trim() || undefined,
+      botcheck: values.website || "", // honeypot
+    });
     if (res.ok) {
-      router.push(`/thank-you?ref=${encodeURIComponent(res.reference)}&type=${encodeURIComponent(formType)}`);
+      router.push("/thank-you");
       return;
     }
     setStatus("error");
     setMessage(res.error);
-    if (res.fieldErrors) setErrors(res.fieldErrors);
     track("form_error", { form_type: formType, server: true });
   };
 
@@ -182,23 +188,10 @@ export function LeadForm({ formType, sections, submitLabel, initial = {}, allowF
           </fieldset>
         ))}
 
-      {allowFiles && (
-        <div className="border-t border-line pt-8">
-          <label htmlFor={`${formType}-files`} className="field-label">Supporting documents <span className="font-normal text-body">(optional)</span></label>
-          <input
-            id={`${formType}-files`}
-            type="file"
-            multiple
-            accept={ALLOWED_UPLOADS.join(",")}
-            onChange={(e) => setFiles(Array.from(e.target.files || []).slice(0, MAX_UPLOADS))}
-            className="block w-full text-sm file:mr-4 file:rounded-[4px] file:border file:border-ink file:bg-white file:px-4 file:py-2 file:font-semibold hover:file:bg-mist"
-            aria-describedby={`${formType}-files-hint`}
-            aria-invalid={errors.files ? "true" : undefined}
-          />
-          <p id={`${formType}-files-hint`} className="field-hint">Up to {MAX_UPLOADS} files, {MAX_UPLOAD_MB} MB each. PDF, Word, Excel, CSV, text or images. Stored privately.</p>
-          {errors.files && <p className="field-error">{errors.files}</p>}
-        </div>
-      )}
+      <p className="border-t border-line pt-8 text-sm text-body">
+        Have documents to share (requirements, drawings, spreadsheets)? Email them to{" "}
+        <a href={`mailto:${site.email}`} className="text-ink underline underline-offset-2 hover:text-orange-700">{site.email}</a> after sending this form.
+      </p>
 
       {/* Honeypot: hidden from people, visible to naive bots */}
       <div aria-hidden="true" className="absolute left-[-10000px] h-px w-px overflow-hidden">
@@ -217,8 +210,6 @@ export function LeadForm({ formType, sections, submitLabel, initial = {}, allowF
           <span>Send me occasional updates and the Manima AI newsletter. I can unsubscribe at any time.</span>
         </label>
       </div>
-
-      <Turnstile onToken={setToken} />
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button type="submit" className="btn btn-primary disabled:opacity-60" disabled={status === "sending"}>

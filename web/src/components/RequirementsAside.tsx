@@ -22,7 +22,7 @@ export function RequirementsAside() {
       <div className="border-t border-line pt-8 text-sm text-body">
         <p className="font-semibold text-ink">Prefer to talk?</p>
         <p className="mt-2">Call <a className="text-ink underline" href={site.phoneHref}>{site.phone}</a>, email <a className="text-ink underline" href={`mailto:${site.email}`}>{site.email}</a> or <a className="text-ink underline" href={site.whatsapp} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>.</p>
-        <p className="mt-4">Your details are used only to respond to this enquiry and are stored securely. Do not include passwords or confidential credentials.</p>
+        <p className="mt-4">Your details are used only to respond to this enquiry and are sent securely to our business inbox. Do not include passwords or confidential credentials.</p>
       </div>
     </aside>
   );

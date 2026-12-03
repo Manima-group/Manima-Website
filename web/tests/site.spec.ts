@@ -1,8 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL || "admin@example.com";
-const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD || "local-dev-password-123";
-
 async function rejectCookies(page: Page) {
   const btn = page.getByRole("button", { name: "Reject Optional" }).first();
   if (await btn.isVisible().catch(() => false)) await btn.click();
@@ -57,7 +54,7 @@ test("sitemap and robots", async ({ request }) => {
   expect(body).toContain("/services/digital-twin-development");
   expect(body).not.toContain("/admin");
   const robots = await (await request.get("/robots.txt")).text();
-  expect(robots).toContain("Disallow: /admin");
+  expect(robots).toContain("Disallow: /thank-you");
   const redirect = await request.get("/quote", { maxRedirects: 0 });
   expect([301, 308]).toContain(redirect.status());
 });
@@ -70,33 +67,37 @@ test("quick enquiry validates on the client", async ({ page }) => {
   await expect(page.getByText("Please confirm we may contact you about this enquiry.")).toBeVisible();
 });
 
-test("full acquisition flow: service page → requirement → admin → stage update", async ({ page }, info) => {
+test("enquiry is sent to the form service with readable fields, then thank-you", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "runs once");
-  const unique = `E2E ${Date.now()}`;
+  // Never hit the real Web3Forms inbox from tests: intercept and inspect the request.
+  let sent: Record<string, string> | null = null;
+  await page.route("https://api.web3forms.com/submit", async (route) => {
+    sent = route.request().postDataJSON();
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true }) });
+  });
   await page.goto("/services/ai-ml-development");
   await rejectCookies(page);
   await page.locator("#enquiry").scrollIntoViewIfNeeded();
-  await page.getByLabel("Full name").fill(unique);
+  await page.getByLabel("Full name").fill("E2E Tester");
   await page.getByLabel("Business email").fill("e2e@example.com");
-  await page.getByLabel("Business problem").fill(`We want to forecast demand for 120 products using three years of sales data (${unique}).`);
+  await page.getByLabel("Business problem").fill("We want to forecast demand for 120 products using three years of sales data.");
   await expect(page.getByRole("group", { name: "AI project details" })).toBeVisible(); // conditional fields for AI service
   await page.getByLabel("Data format").fill("Excel exports");
   await page.getByLabel(/I agree that Manima/).check();
   await page.getByRole("button", { name: "Discuss Your AI Project" }).click();
-  await expect(page).toHaveURL(/\/thank-you\?ref=MAN-/);
-  const ref = new URL(page.url()).searchParams.get("ref")!;
-  await expect(page.getByText(ref)).toBeVisible();
+  await expect(page).toHaveURL(/\/thank-you$/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thank you");
+  expect(sent).not.toBeNull();
+  const body = sent as unknown as Record<string, string>;
+  expect(body.email).toBe("e2e@example.com");
+  expect(body["Data format"]).toBe("Excel exports");
+  expect(body["Agreed to be contacted"]).toBe("Yes");
+  expect(body.botcheck).toBe("");
+  expect(body.subject).toContain("AI project enquiry from E2E Tester");
+});
 
-  await page.goto("/admin/login");
-  await page.getByLabel("Email").fill(ADMIN_EMAIL);
-  await page.getByLabel("Password").fill(ADMIN_PASSWORD);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-  await page.goto("/admin/leads");
-  await page.getByPlaceholder(/Search name/).fill(ref);
-  await page.getByPlaceholder(/Search name/).press("Enter");
-  await page.getByRole("link", { name: unique }).click();
-  await expect(page.getByText("Excel exports")).toBeVisible();
-  await page.getByLabel("Stage").selectOption("Qualified");
-  await expect(page.getByText("New → Qualified")).toBeVisible();
+test("query string pre-fills the demo form", async ({ page }) => {
+  await page.goto("/request-demo?product=Kokila%20AI");
+  await rejectCookies(page);
+  await expect(page.getByLabel("Product")).toHaveValue("Kokila AI");
 });

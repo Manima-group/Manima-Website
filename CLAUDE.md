@@ -29,16 +29,14 @@ Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assista
 White and orange dominant; logo navy `#1F2D4D` for the footer and accents. Headlines: Source Serif 4; body/UI: Manrope. Primary action colour `#C2410C` (accessible on white). Hairline (1px) grids instead of rounded cards, 4px radius maximum, no gradients, no glow, hover/focus transitions only. See `docs/DESIGN_SYSTEM.md`.
 
 ## Architecture
-- `web/src/content/*.ts` — all public copy (services, products, industries, training, founders, FAQs, case studies). Edit here until the CMS phase.
-- `web/src/app/(site)/…` — public routes (static where possible). `web/src/app/admin/…` — admin UI (client-side, calls the API).
-- `web/next.config.ts` — security headers/CSP, `/api/v1/*` rewrite to the API, 301 redirects.
-- `api/app/routers/public.py` — `POST /api/v1/leads` (multipart: `payload` JSON + `files`), consent, newsletter.
-- `api/app/routers/admin.py` — auth (HttpOnly session cookie + CSRF header), leads, pipeline, notes, export, reports, users, audit.
-- `api/app/outbox.py` — transactional outbox for emails and Manima Hub sync (retries with backoff). Adapters in `api/app/integrations/`.
-- Migrations: `api/migrations` (Alembic). Always generate a migration for model changes and run `alembic check`.
+Static, SEO-first site (decision 2026-12-03: no backend or database). Hosted on Cloudflare Pages; see `docs/GO_LIVE.md`.
+- `web/src/content/*.ts` — all public copy (services, products, industries, training, founders, FAQs, case studies).
+- `web/src/app/(site)/…` — public routes, all prerendered (`output: "export"` in `web/next.config.ts`). No server-only features: no route handlers, `searchParams`, cookies or headers in pages.
+- `web/public/_headers` (CSP and security headers) and `web/public/_redirects` (301s) are applied by Cloudflare Pages.
+- Forms: `web/src/components/forms/LeadForm.tsx` → `web/src/lib/submit.ts` → Web3Forms (`NEXT_PUBLIC_WEB3FORMS_KEY`), emailed to business@manima.co.in.
+- The old FastAPI backend and admin panel are in git history only.
 
 ## Coding standards
 - TypeScript strict; no `any` in new code. Server components by default; `"use client"` only for interactivity.
 - Accessible forms: label every input, `aria-invalid` + described errors, keyboard reachable, visible focus.
-- Python: type hints, Pydantic validation at the edge, permissions enforced in the backend via `require("perm")`.
 - Report test results truthfully. Do not mark integrations as working until verified with real credentials.

@@ -1,20 +1,21 @@
 # Architecture
 
+A static, SEO-first website. There is no application server and no database.
+
 ```
-Visitor ─▶ Cloudflare (TLS, WAF, cache) ─▶ Next.js (web) ──/api/v1/*──▶ FastAPI (api) ─▶ PostgreSQL
-                                             │                              │
-                                     static pages, admin UI           private uploads (volume → S3 later)
-                                                                            │
-                                                         outbox ─▶ SMTP · Manima Hub CRM · (Kokila later)
+Visitor ──HTTPS──▶ Cloudflare Pages (CDN)
+                     ├─ HTML pages prerendered at build time (web/out/)
+                     ├─ _headers: CSP and security headers
+                     └─ _redirects: permanent redirects
+Enquiry form ──fetch (JSON)──▶ api.web3forms.com ──email──▶ business@manima.co.in
+Analytics (after consent only) ──▶ Google Tag Manager / GA4
 ```
 
-- **web**: Next.js App Router. Public pages are statically generated from `src/content/*.ts`. Forms are client components that post to `/api/v1/leads`; Next.js rewrites `/api/v1/*` to the API so cookies are first-party and CORS is not needed in production. Admin UI lives at `/admin` (no public header, `noindex`).
-- **api**: FastAPI monolith. Public router (leads, consent, newsletter, health) and admin router (auth, leads, reports, users, audit). Sync SQLAlchemy 2 with Alembic migrations.
-- **Side effects** use a transactional outbox: a lead and its `email.ack`, `email.admin` and `crm.sync` events are committed in one transaction; the success response is returned only after commit. Events are processed after the response and retried with exponential backoff (max 6 attempts). Unconfigured integrations are marked `skipped`, and `/admin/integrations/process-outbox` re-queues them once configured.
-- **No Redis/Celery yet**: workload is small; the outbox runs in-process. Introduce a worker when volume or multiple API instances justify it (the in-memory rate limiter must then move to Redis).
-- **Content**: TypeScript content files act as the source of truth until the CMS phase. Approval flags (`approvedForPublication`, empty `testimonials`/`clientLogos`) gate what can appear.
-
-## Deviations from the brief (deliberate, reversible)
-- Consultations, demo requests and training enquiries are stored in `leads` with `form_type` and form-specific `details` (JSON) instead of separate tables, so every enquiry enters one pipeline. Separate tables can be split out later without changing the public API.
-- Roles are a column on `users` with a permission map in code (`api/app/security.py`) instead of `roles`/`permissions` join tables. Enforcement is in the backend either way.
-- Content tables (services, products, blog, SEO metadata, redirects) are not created until the CMS phase, to avoid unused tables.
+- **Build:** `next build` with `output: "export"` prerenders every route, including all service, product, industry and training pages (via `generateStaticParams`), `sitemap.xml` and `robots.txt`.
+- **Content:** `web/src/content/*.ts`. Edit it, then merge to `main`; Cloudflare rebuilds automatically.
+- **Forms:** `web/src/components/forms/LeadForm.tsx` validates on the client. `web/src/lib/submit.ts` sends the fields to Web3Forms with readable labels, a honeypot (`botcheck`) and the visitor's email as reply-to.
+  - Success is shown only when Web3Forms confirms. On failure, or when no key is configured, the visitor sees the email, phone and WhatsApp contacts.
+  - Query-string pre-fill (`?service=`, `?product=`) happens in the browser.
+- **SEO:** per-page metadata and canonical URLs, Open Graph, JSON-LD (Organization, WebSite, Service, SoftwareApplication, Person, FAQPage, BreadcrumbList), sitemap, robots, a custom 404, and 301 redirects.
+- **Consent:** a cookie in the browser only. GA4/GTM load only after analytics consent, and `track()` strips personal data.
+- **Not included (removed with the backend):** lead database, admin dashboard, pipeline, CRM sync, file uploads and server-side rate limiting. See README → History.

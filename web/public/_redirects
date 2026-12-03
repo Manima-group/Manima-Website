@@ -1,0 +1,5 @@
+# Permanent redirects for old URLs (Cloudflare Pages).
+/services/generative-ai-development /services/generative-ai 301
+/quote /get-a-quote 301
+/admin /contact 301
+/admin/* /contact 301

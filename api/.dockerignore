@@ -1,6 +1,0 @@
-.venv
-__pycache__
-*.db
-private_uploads
-.env
-.pytest_cache

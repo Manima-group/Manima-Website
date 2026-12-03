@@ -15,6 +15,6 @@ Events are pushed to `window.dataLayer` by `web/src/lib/analytics.ts`. Keys that
 | newsletter_signup | API accepted subscription | location |
 | qualify_lead, close_convert_lead | Pending: to be sent server-side (GA4 Measurement Protocol) when a lead moves to Qualified / Won | — |
 
-Attribution: first touch (localStorage) and last touch (sessionStorage) with UTM, gclid/fbclid, referrer, landing page and a derived channel (google_ads, google_organic, linkedin, instagram, facebook, youtube, whatsapp, referral, direct, or utm_source such as email/qr). Sent with each lead and stored on the lead for revenue attribution in the admin Overview. `form_step_complete` is not used because forms are single-step.
+Attribution: first touch (localStorage) and last touch (sessionStorage) with UTM, gclid/fbclid, referrer, landing page and a derived channel (google_ads, google_organic, linkedin, instagram, facebook, youtube, whatsapp, referral, direct, or utm_source such as email/qr). Included as "Source" in each enquiry email (Web3Forms), so the channel of every lead is visible in the inbox. `form_step_complete` is not used because forms are single-step.
 
 Cost per lead and CAC require ad spend data (Google/Meta Ads); not available until those accounts are connected.
