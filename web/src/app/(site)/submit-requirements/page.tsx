@@ -9,14 +9,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/submit-requirements" },
 };
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
-  const { service } = await searchParams;
+export default function Page() {
   return (
     <>
       <PageHero eyebrow="Requirements" title="Submit your requirements" intro="The more you share, the more useful our first reply. Only the marked fields are required; extra questions appear for AI, chatbot and Digital Twin projects." crumbs={[{ label: "Submit Requirements", href: "/submit-requirements" }]} />
       <section className="py-16 lg:py-20">
         <div className="container-x grid gap-12 lg:grid-cols-[1.7fr_1fr]">
-          <div className="border border-line p-6 sm:p-10"><RequirementForm service={service} /></div>
+          <div className="border border-line p-6 sm:p-10"><RequirementForm /></div>
           <RequirementsAside />
         </div>
       </section>

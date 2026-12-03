@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { EMAIL_RE } from "@/lib/forms";
-import { track } from "@/lib/analytics";
+import { submitLead } from "@/lib/submit";
 
 export function NewsletterForm() {
   const [email, setEmail] = useState("");
@@ -13,15 +13,13 @@ export function NewsletterForm() {
     if (!EMAIL_RE.test(email)) return setState("error"), setMsg("Enter a valid email address.");
     if (!consent) return setState("error"), setMsg("Please confirm you want to receive the newsletter.");
     setState("sending");
-    try {
-      const r = await fetch("/api/v1/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, consent: true, source: location.pathname }) });
-      if (!r.ok) throw new Error();
+    const res = await submitLead("newsletter", { "Email": email, "Consented to newsletter": "Yes" }, { email });
+    if (res.ok) {
       setState("done");
-      setMsg("Thanks. Please check your inbox to confirm your subscription.");
-      track("newsletter_signup", { location: location.pathname });
-    } catch {
+      setMsg("Thanks. You are on the list for the Manima newsletter.");
+    } else {
       setState("error");
-      setMsg("Could not subscribe right now. Please try again later.");
+      setMsg(res.error);
     }
   };
   if (state === "done") return <p role="status" className="font-semibold text-ink">{msg}</p>;

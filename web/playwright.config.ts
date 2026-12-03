@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Expects the web app on BASE_URL (default http://localhost:3000) with the API behind it.
+// Expects the exported site served on BASE_URL (default http://localhost:3000): npm run build && npm start.
 export default defineConfig({
   testDir: "./tests",
   timeout: 60_000,

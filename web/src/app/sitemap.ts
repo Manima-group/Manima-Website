@@ -3,6 +3,8 @@ import { services } from "@/content/services";
 import { products, industries, training } from "@/content/company";
 import { absoluteUrl } from "@/content/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const paths = [

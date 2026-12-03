@@ -10,7 +10,7 @@ export default function CookiePolicy() {
       <p>Optional cookies are off until you choose to allow them. You can change your choice at any time on the <Link href="/cookie-preferences">cookie preferences</Link> page.</p>
       <h2>Categories</h2>
       <ul>
-        <li><strong>Essential:</strong> remember your consent choice (<code>manima_consent</code>) and keep the admin area secure. Always on.</li>
+        <li><strong>Essential:</strong> remember your consent choice (<code>manima_consent</code>) Always on.</li>
         <li><strong>Functional:</strong> remember preferences. Off by default.</li>
         <li><strong>Analytics:</strong> Google Analytics 4 or Google Tag Manager, only when configured and only with your consent. Off by default.</li>
         <li><strong>Marketing:</strong> advertising measurement tags, only when configured and only with your consent. Off by default.</li>

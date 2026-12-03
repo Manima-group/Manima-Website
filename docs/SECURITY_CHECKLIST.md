@@ -1,25 +1,13 @@
-# Security checklist
+# Security checklist (static site)
 
 | Control | Status | Where |
 |---|---|---|
-| HTTPS | Pending (host/Cloudflare) | Set `COOKIE_SECURE=true` behind TLS |
-| Password hashing | Done | argon2id (`argon2-cffi`) |
-| Session cookies | Done | Random 256-bit token, stored hashed, HttpOnly, SameSite=Strict, 12 h expiry, server-side logout |
-| CSRF | Done | Per-session token required in `X-CSRF-Token` for admin mutations |
-| Brute-force protection | Done | 5 failed logins / 15 min per IP+email |
-| Rate limiting | Done (single instance) | Leads 8/10 min/IP; consent, newsletter limited. Move to Redis for multiple instances |
-| RBAC | Done | Backend `require(perm)`; row-level restriction for sales executives |
-| SQL injection | Done | SQLAlchemy parameterised queries only |
+| HTTPS | Automatic | Cloudflare Pages certificates; HSTS in `web/public/_headers` |
+| CSP and security headers | Done | `web/public/_headers`: nosniff, frame DENY, referrer policy, permissions policy, CSP allowing only self, Web3Forms and Google tags |
+| No server attack surface | Done | No backend, database, admin login or uploads to secure |
 | XSS | Done | React escaping; JSON-LD `<` escaped; no `dangerouslySetInnerHTML` with user data |
-| CSP + security headers | Done | `web/next.config.ts`; API adds nosniff, no-store on admin |
-| CORS | Done | Allow-list via `ALLOWED_ORIGINS`; production traffic is same-origin through Next.js |
-| File uploads | Done | Extension allow-list, magic-byte check, 10 MB, 3 files, random storage key, private directory, download only via authorised endpoint with `nosniff` |
-| CSV injection | Done | Formula prefixes escaped in exports |
-| Secrets | Done | `.env` only; `.env.example` provided; production refuses weak `SECRET_KEY` |
-| PII minimisation | Done | IPs stored as HMAC; no PII to analytics (`track()` strips name/email/phone keys) |
-| Audit logging | Done | Logins, failed logins, lead views, updates, exports, downloads, deletions |
-| Dependency scanning | Done (CI) | `pip-audit`, `npm audit` in workflow |
-| Bot protection | Partial | Honeypot + rate limit; Turnstile needs keys |
-| Backups and restore test | Pending | See DEPLOYMENT_GUIDE.md |
-| First admin creation | Done | `python -m app.cli create-admin` (password prompted, never on command line) |
-| OpenAPI docs hidden in production | Done | |
+| Form spam | Partial | Honeypot (`botcheck`) and Web3Forms spam filtering. Captcha (hCaptcha) can be added if spam appears |
+| Secrets | Done | No secrets in the site. The Web3Forms key is public by design: it can only send to the registered inbox |
+| PII | Done | Enquiries go straight to the company inbox; nothing is stored by the site; `track()` strips name/email/phone; analytics only after consent |
+| Preview deployments | Done | `*.pages.dev` previews send `X-Robots-Tag: noindex` |
+| Dependency scanning | Done (CI) | `npm audit --omit=dev` |

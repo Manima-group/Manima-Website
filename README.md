@@ -1,42 +1,35 @@
-# Manima AI-Tech Solutions — website and lead platform
+# Manima AI-Tech Solutions — website
 
-Corporate website and customer acquisition platform for **Manima AI-Tech Solutions** (manima.co.in).
+Corporate website for **Manima AI-Tech Solutions** (manima.co.in). It is a fully static, SEO-first site: Next.js 15 exported to plain HTML, hosted free on Cloudflare Pages. Enquiry forms are emailed to business@manima.co.in through Web3Forms. There is no server or database.
 
 | Part | Stack | Folder |
 |---|---|---|
-| Public website and admin UI | Next.js 15 (App Router, static generation), React 19, TypeScript, Tailwind CSS v4 | `web/` |
-| API (leads, consent, newsletter, admin) | Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic | `api/` |
-| Database | PostgreSQL 16 (SQLite works for local development) | — |
+| Website | Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS v4 | `web/` |
+| Hosting | Cloudflare Pages (`web/public/_headers`, `web/public/_redirects`) | — |
+| Forms | Web3Forms (email delivery), with WhatsApp, phone and email links as fallbacks | — |
 
-Start with `PROJECT_STATUS.md` for what is done and what is blocked, and `CLAUDE.md` for full context.
+Start with `PROJECT_STATUS.md` for what is done and blocked, `CLAUDE.md` for full context, and `docs/GO_LIVE.md` to publish.
 
 ## Run locally
 
 ```bash
-# API
-cd api
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-export DATABASE_URL=sqlite:///./manima_dev.db SECRET_KEY=$(python3 -c "import secrets;print(secrets.token_urlsafe(48))")
-.venv/bin/alembic upgrade head
-.venv/bin/python -m app.cli create-admin --email you@example.com --name "Your Name"   # prompts for password
-.venv/bin/uvicorn app.main:app --port 8000
-
-# Website (new terminal) — proxies /api/v1/* to the API
 cd web
 npm install
-npm run dev        # http://localhost:3000, admin at /admin
+npm run dev        # http://localhost:3000
 ```
 
-API docs (non-production only): http://localhost:8000/api/docs
+To send real test enquiries locally, put `NEXT_PUBLIC_WEB3FORMS_KEY=...` in `web/.env.local`.
 
-## Tests
+## Build and test
 
 ```bash
-cd api && .venv/bin/python -m pytest -q                 # backend (SQLite); set TEST_DATABASE_URL for PostgreSQL
-cd web && npm run typecheck && npm run build
-cd web && E2E_ADMIN_EMAIL=... E2E_ADMIN_PASSWORD=... npx playwright test --trace off   # needs both servers running
+cd web
+npm run typecheck
+npm run build                       # writes the static site to web/out/
+npm start                           # serves out/ on http://localhost:3000 (like Cloudflare Pages)
+npx playwright test --trace off     # browser tests; the form service is mocked, nothing is emailed
 ```
 
-## Docker
+## History
 
-`cp .env.example .env`, fill it in, then `docker compose up --build`. See `docs/DEPLOYMENT_GUIDE.md`.
+The first version also had a FastAPI backend with a lead database and admin panel. It was removed in favour of the static site, and it remains in git history (`api/` before the static-site commit) if it is ever needed.

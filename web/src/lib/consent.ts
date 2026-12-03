@@ -39,20 +39,6 @@ export function writeConsent(categories: Omit<ConsentCategories, "essential">, w
   };
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${CONSENT_COOKIE}=${encodeURIComponent(JSON.stringify(state))}; Max-Age=${MAX_AGE_DAYS * 86400}; Path=/; SameSite=Lax${secure}`;
-  // Record pseudonymous consent server-side (best effort; never blocks the UI).
-  fetch("/api/v1/consent", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      consent_id: state.id,
-      functional: state.categories.functional,
-      analytics: state.categories.analytics,
-      marketing: state.categories.marketing,
-      policy_version: state.version,
-      withdrawn,
-    }),
-    keepalive: true,
-  }).catch(() => {});
   window.dispatchEvent(new CustomEvent("manima:consent", { detail: state }));
   return state;
 }

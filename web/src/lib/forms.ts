@@ -1,4 +1,4 @@
-// Shared form definitions used by the website and mirrored by backend validation (api/app/schemas.py).
+// Shared form definitions and validation patterns for the enquiry forms.
 export const BUDGETS = ["Below ₹25,000", "₹25,000–₹1 lakh", "₹1 lakh–₹5 lakhs", "₹5 lakhs–₹15 lakhs", "Above ₹15 lakhs", "Need an estimate"];
 export const TIMELINES = ["As soon as possible", "Within 1 month", "1–3 months", "3–6 months", "Flexible / exploring"];
 export const SERVICE_OPTIONS = [
@@ -31,10 +31,6 @@ export const INDUSTRY_OPTIONS = [
 export const AI_SERVICES = ["AI/ML Development", "Generative AI", "AI Agents", "AI Voice Agents"];
 export const CHATBOT_SERVICES = ["AI Chatbot Development"];
 export const TWIN_SERVICES = ["Digital Twin Technology", "Industry 4.0", "IoT and Industrial Integration"];
-
-export const ALLOWED_UPLOADS = [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".csv", ".txt", ".png", ".jpg", ".jpeg"];
-export const MAX_UPLOAD_MB = 10;
-export const MAX_UPLOADS = 3;
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_RE = /^\+?[0-9][0-9\s-]{7,16}$/;

@@ -7,12 +7,12 @@ export const metadata: Metadata = { title: "Privacy Policy", description: "How M
 
 export default function Privacy() {
   return (
-    <LegalPage title="Privacy Policy" slug="privacy-policy" updated="1 December 2026">
+    <LegalPage title="Privacy Policy" slug="privacy-policy" updated="3 December 2026">
       <p>{site.name} (&ldquo;Manima&rdquo;, &ldquo;we&rdquo;) respects your privacy. This notice explains what personal data we collect through this website, why, and the choices you have. It is written with India&apos;s Digital Personal Data Protection Act, 2023 in mind.</p>
       <h2>What we collect</h2>
       <ul>
-        <li>Details you submit in our forms: name, company, designation, email, phone, the requirement you describe and any files you attach.</li>
-        <li>Your consent choices and the time you made them.</li>
+        <li>Details you submit in our forms: name, company, designation, email, phone, and the requirement you describe. Documents you choose to email us are handled the same way.</li>
+        <li>Your cookie consent choice, stored only in a cookie in your browser.</li>
         <li>Marketing attribution for an enquiry (for example the campaign or website that referred you), without personal identifiers.</li>
         <li>With your consent only: anonymous usage statistics through analytics tools.</li>
       </ul>
@@ -23,7 +23,7 @@ export default function Privacy() {
         <li>To keep the website secure and prevent abuse.</li>
       </ul>
       <h2>Storage and security</h2>
-      <p>Enquiry data is stored in a secured database with access limited to authorised staff by role. Attachments are stored privately and are not publicly accessible. We do not store your contact details in cookies, and we do not sell personal data.</p>
+      <p>When you submit a form, your details are sent over an encrypted connection to our form-delivery provider, Web3Forms, which forwards them by email to our business mailbox. Only authorised Manima staff can access that mailbox. The website itself does not keep a database of enquiries. We do not store your contact details in cookies, and we do not sell personal data.</p>
       <h2>Retention</h2>
       <p>We keep enquiry records for as long as needed to respond and for a reasonable follow-up period, after which they are deleted or anonymised unless a business relationship requires us to keep them.</p>
       <h2>Your rights</h2>
