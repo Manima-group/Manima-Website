@@ -3,7 +3,7 @@
 All integrations are off until configured. The admin Overview shows each one's real status.
 
 ## Email (acknowledgement + admin notification)
-Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `ADMIN_NOTIFY_EMAIL`. Works with Amazon SES SMTP, Resend SMTP or Google Workspace SMTP relay. Verify the sending domain (SPF, DKIM, DMARC for manima.co.in). Then sign in as super admin and call "process outbox" (`POST /api/v1/admin/integrations/process-outbox`) to send anything that was skipped.
+Set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `ADMIN_NOTIFY_EMAIL`. Works with GoDaddy email (Professional Email: `smtpout.secureserver.net`, port 465 SSL; Microsoft 365 from GoDaddy: `smtp.office365.com`, port 587, after turning on SMTP Authentication for the mailbox in the Email & Office Dashboard), Amazon SES, Resend or Google Workspace. Port 465 uses implicit SSL automatically; set `SMTP_SSL` to override. Verify the sending domain (SPF, DKIM, DMARC for manima.co.in). Then sign in as super admin and call "process outbox" (`POST /api/v1/admin/integrations/process-outbox`) to send anything that was skipped.
 
 ## Cloudflare Turnstile
 Create a widget for the domain; set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (build-time) and `TURNSTILE_SECRET` (API). The API rejects submissions without a valid token once the secret is set.
