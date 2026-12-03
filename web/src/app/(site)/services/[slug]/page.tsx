@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="container-x">
             <SectionHeading eyebrow="Example applications" title="Where this can be applied" />
             <IllustrativeNote />
-            <ul className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            <ul data-stagger className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {s.examples.map((e) => <li key={e} className="bg-white p-6 font-semibold text-ink">{e}</li>)}
             </ul>
           </div>

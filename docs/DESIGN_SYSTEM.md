@@ -1,6 +1,12 @@
 # Design system
 
-Direction: modern yet classic, editorial, professional. White and orange dominate; the logo navy anchors the footer and the process band. No gradients, glow, glassmorphism or robot imagery. Motion is limited to hover/focus colour transitions (150 ms) and is disabled under `prefers-reduced-motion`.
+Direction: modern yet classic, editorial, professional. White and orange dominate; the logo navy anchors the footer and the process band. No gradients, glow, glassmorphism or robot imagery. Motion is calm and purposeful (updated 3 December 2026 at the founders' request), and is all switched off under `prefers-reduced-motion`:
+- **Hover and press:** buttons lift 1px with a soft shadow and press in (scale 0.98); arrows nudge right; text links draw an underline from the left; hairline cards tint and show a 2px orange base line, and press in slightly; founder photos zoom 3.5% on hover.
+- **Navigation:** the active or hovered nav item gets an underline; dropdown and mobile menus fade and drop in (200 ms).
+- **Page:** the hero rises gently on load (transform only, so content is never hidden); sections below the fold fade up as they scroll into view, and grid items stagger. Sections already on screen are never hidden, and nothing is hidden without JavaScript.
+- **FAQ:** answers expand smoothly where the browser supports it.
+- **Easing:** `--ease-out` (cubic-bezier(0.22, 1, 0.36, 1)), 150–700 ms. No bounce, parallax, glow or looping animation.
+- **Quick contact:** WhatsApp, Call and Email on every page; a slim stack on the right edge on desktop with labels that slide out, and a bottom bar on mobile. It steps aside while the cookie banner or mobile menu is open.
 
 ## Colour tokens (`web/src/app/globals.css`)
 | Token | Hex | Use |

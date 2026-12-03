@@ -29,7 +29,7 @@ export default function CaseStudies() {
               </div>
             </div>
           ) : (
-            <ul className="grid gap-px border border-line bg-line md:grid-cols-3">
+            <ul data-stagger className="grid gap-px border border-line bg-line md:grid-cols-3">
               {cases.map((c) => (
                 <li key={c.slug} className="bg-white p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-body">{c.category}</p>

@@ -441,6 +441,10 @@ export const caseStudies: CaseStudy[] = [
 
 export const publishedCaseStudies = () => caseStudies.filter((c) => c.approvedForPublication);
 
-// Approved testimonials and client logos only. Empty until written approval exists.
-export const testimonials: { quote: string; name: string; role: string; company: string }[] = [];
+// Client testimonials. Add only real quotes, word for word, with the client's written permission,
+// then set approvedForPublication: true. The homepage section stays hidden until one is approved.
+// Clients who may provide quotes: Gaurangadham Books, Sagar Air Systems, Sriram Furniture.
+export type Testimonial = { quote: string; name: string; role: string; company: string; approvedForPublication: boolean };
+export const testimonials: Testimonial[] = [];
+export const publishedTestimonials = () => testimonials.filter((t) => t.approvedForPublication);
 export const clientLogos: { name: string; src: string }[] = [];

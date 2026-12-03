@@ -44,6 +44,7 @@ export function Header() {
 
   useEffect(() => {
     document.body.style.overflow = mobile ? "hidden" : "";
+    document.documentElement.dataset.menuOpen = String(mobile);
   }, [mobile]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
@@ -75,7 +76,7 @@ export function Header() {
                 aria-expanded={open === "services"}
                 aria-controls="menu-services"
                 onClick={() => setOpen(open === "services" ? null : "services")}
-                className={`flex items-center gap-1 rounded px-3 py-2 hover:text-orange-700 ${isActive("/services") ? "text-orange-700" : ""}`}
+                className={`nav-underline flex items-center gap-1 rounded px-3 py-2 transition-colors hover:text-orange-700 ${isActive("/services") ? "text-orange-700" : ""}`}
               >
                 Services <Icon name="chevron" className={`h-4 w-4 transition-transform ${open === "services" ? "rotate-180" : ""}`} />
               </button>
@@ -86,7 +87,7 @@ export function Header() {
                 aria-expanded={open === "products"}
                 aria-controls="menu-products"
                 onClick={() => setOpen(open === "products" ? null : "products")}
-                className={`flex items-center gap-1 rounded px-3 py-2 hover:text-orange-700 ${isActive("/products") ? "text-orange-700" : ""}`}
+                className={`nav-underline flex items-center gap-1 rounded px-3 py-2 transition-colors hover:text-orange-700 ${isActive("/products") ? "text-orange-700" : ""}`}
               >
                 Products <Icon name="chevron" className={`h-4 w-4 transition-transform ${open === "products" ? "rotate-180" : ""}`} />
               </button>
@@ -96,7 +97,7 @@ export function Header() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`rounded px-3 py-2 hover:text-orange-700 ${isActive(item.href) ? "text-orange-700" : ""}`}
+                  className={`nav-underline rounded px-3 py-2 transition-colors hover:text-orange-700 ${isActive(item.href) ? "text-orange-700" : ""}`}
                 >
                   {item.label}
                 </Link>
@@ -123,7 +124,7 @@ export function Header() {
         </button>
 
         {open === "services" && (
-          <div id="menu-services" className="absolute inset-x-0 top-full hidden border-b border-t border-line bg-white shadow-[0_12px_24px_-12px_rgba(17,24,39,0.15)] lg:block">
+          <div id="menu-services" className="menu-panel absolute inset-x-0 top-full hidden border-b border-t border-line bg-white shadow-[0_12px_24px_-12px_rgba(17,24,39,0.15)] lg:block">
             <div className="container-x grid grid-cols-4 gap-10 py-10">
               {megaMenu.map((group) => (
                 <div key={group.label}>
@@ -131,7 +132,7 @@ export function Header() {
                   <ul className="space-y-2.5">
                     {group.items.map((it) => (
                       <li key={it.label}>
-                        <Link href={it.href} className="text-[0.95rem] text-ink hover:text-orange-700">
+                        <Link href={it.href} className="inline-block text-[0.95rem] text-ink transition-[color,transform] duration-200 hover:translate-x-1 hover:text-orange-700">
                           {it.label}
                         </Link>
                       </li>
@@ -152,7 +153,7 @@ export function Header() {
         )}
 
         {open === "products" && (
-          <div id="menu-products" className="absolute inset-x-0 top-full hidden border-b border-t border-line bg-white shadow-[0_12px_24px_-12px_rgba(17,24,39,0.15)] lg:block">
+          <div id="menu-products" className="menu-panel absolute inset-x-0 top-full hidden border-b border-t border-line bg-white shadow-[0_12px_24px_-12px_rgba(17,24,39,0.15)] lg:block">
             <div className="container-x grid grid-cols-4 gap-8 py-10">
               {products.map((p) => (
                 <Link key={p.slug} href={`/products/${p.slug}`} className="group border-l-2 border-line pl-4 hover:border-orange-600">
@@ -166,7 +167,7 @@ export function Header() {
       </div>
 
       {mobile && (
-        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto border-t border-line bg-white lg:hidden">
+        <div id="mobile-menu" className="menu-panel fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto border-t border-line bg-white lg:hidden">
           <nav aria-label="Mobile" className="container-x py-6">
             <details className="border-b border-line py-3">
               <summary className="flex cursor-pointer list-none items-center justify-between py-2 text-lg font-semibold">

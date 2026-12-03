@@ -2,6 +2,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { Analytics } from "@/components/Analytics";
+import { QuickContact } from "@/components/QuickContact";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 import { JsonLd } from "@/components/ui";
 import { site } from "@/content/site";
 
@@ -14,6 +16,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <QuickContact />
+      <RevealOnScroll />
       <CookieConsent />
       <Analytics />
       <JsonLd
