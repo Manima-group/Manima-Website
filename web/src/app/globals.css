@@ -26,6 +26,8 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 6px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -96,9 +98,13 @@
     font-weight: 600;
     font-size: 0.95rem;
     line-height: 1.2;
-    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
     white-space: nowrap;
   }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px -8px rgba(17, 24, 39, 0.35); }
+  .btn:active { transform: translateY(0) scale(0.98); box-shadow: none; transition-duration: 60ms; }
+  .btn svg { transition: transform 200ms var(--ease-out); }
+  .btn:hover svg { transform: translateX(3px); }
   .btn-primary {
     background: var(--color-orange-700);
     color: #fff;
@@ -130,10 +136,18 @@
     font-weight: 600;
     color: var(--color-orange-700);
   }
-  .link-arrow:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .link-arrow {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 250ms var(--ease-out);
   }
+  .link-arrow:hover { background-size: 100% 1px; }
+  .link-arrow svg { transition: transform 200ms var(--ease-out); }
+  .link-arrow:hover svg { transform: translateX(4px); }
+  .link-arrow:active { opacity: 0.8; }
 
   .prose-manima p { margin-top: 1rem; line-height: 1.75; color: var(--color-body); }
   .prose-manima h2 { margin-top: 2.5rem; font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.2; color: var(--color-ink); }
@@ -160,6 +174,96 @@
   .field-input:focus { outline: none; border-color: var(--color-orange-700); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15); }
   .field-input[aria-invalid="true"] { border-color: #b91c1c; }
   .field-error { font-size: 0.8rem; color: #b91c1c; margin-top: 0.3rem; }
+}
+
+/* ---------- Motion: calm, professional micro-interactions ---------- */
+@layer components {
+  /* Hairline cards and list links (all `group` links): smooth tint, arrow nudge, press feedback */
+  a.group, .card-hover {
+    transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  a.group :is(h2, h3, span, svg) { transition: color 200ms var(--ease-out), transform 220ms var(--ease-out); }
+  a.group:hover svg:last-child { transform: translateX(4px); }
+  a.group:active, .card-hover:active { transform: scale(0.99); transition-duration: 80ms; }
+  .card-hover:hover { box-shadow: inset 0 -2px 0 var(--color-orange-600); }
+
+  /* Images that sit inside a hover group zoom very slightly */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img { transition: transform 700ms var(--ease-out); }
+  .group:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.035); }
+
+  /* Header / footer text links: underline draws in from the left */
+  .nav-underline { position: relative; }
+  .nav-underline::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.2rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms var(--ease-out);
+  }
+  .nav-underline:hover::after, .nav-underline[aria-current="page"]::after, .nav-underline[aria-expanded="true"]::after { transform: scaleX(1); }
+
+  /* Dropdown panels fade and drop in */
+  .menu-panel { animation: menu-in 200ms var(--ease-out); }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* FAQ answers open smoothly where the browser supports it */
+  details.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 300ms var(--ease-out), content-visibility 300ms allow-discrete;
+  }
+  details.faq[open]::details-content { block-size: auto; }
+
+  /* Hero: a gentle rise on load (transform only, so it never delays content) */
+  .hero-rise > * { animation: hero-rise 700ms var(--ease-out) both; }
+  .hero-rise > *:nth-child(2) { animation-delay: 60ms; }
+  .hero-rise > *:nth-child(3) { animation-delay: 120ms; }
+  .hero-rise > *:nth-child(4) { animation-delay: 180ms; }
+  .hero-rise > *:nth-child(5) { animation-delay: 240ms; }
+  .hero-aside { animation: hero-rise 800ms var(--ease-out) 150ms both; }
+  @keyframes hero-rise { from { transform: translateY(14px); } to { transform: none; } }
+
+  /* Scroll reveal. Only applied by RevealOnScroll to sections that start below the fold,
+     so nothing visible is ever hidden, and content stays visible without JavaScript. */
+  [data-reveal="pending"] { opacity: 0; transform: translateY(18px); }
+  [data-reveal="shown"] { opacity: 1; transform: none; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+  [data-reveal="shown"] [data-stagger] > * { animation: stagger-in 600ms var(--ease-out) both; }
+  [data-reveal="shown"] [data-stagger] > *:nth-child(2) { animation-delay: 70ms; }
+  [data-reveal="shown"] [data-stagger] > *:nth-child(3) { animation-delay: 140ms; }
+  [data-reveal="shown"] [data-stagger] > *:nth-child(4) { animation-delay: 210ms; }
+  [data-reveal="shown"] [data-stagger] > *:nth-child(5) { animation-delay: 280ms; }
+  [data-reveal="shown"] [data-stagger] > *:nth-child(n+6) { animation-delay: 340ms; }
+  @keyframes stagger-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+/* Quick contact */
+@layer components {
+  .quick-contact-item { transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
+  .quick-contact-item:active { transform: scale(0.96); }
+  .quick-contact-label { opacity: 0; transform: translate(6px, -50%); transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
+  .quick-contact-item:hover .quick-contact-label, .quick-contact-item:focus-visible .quick-contact-label { opacity: 1; transform: translate(0, -50%); }
+  .quick-contact-desktop, .quick-contact-mobile { transition: transform 250ms var(--ease-out), opacity 200ms var(--ease-out); }
+  /* Hidden (also from keyboard and screen readers) while the cookie banner or mobile menu is open */
+  html[data-consent-open="true"] .quick-contact-mobile, html[data-menu-open="true"] .quick-contact-mobile { transform: translateY(100%); opacity: 0; visibility: hidden; }
+  html[data-consent-open="true"] .quick-contact-desktop { opacity: 0; visibility: hidden; }
+  .quick-contact-desktop, .quick-contact-mobile { transition: transform 250ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 250ms; }
+  html:not([data-consent-open="true"]):not([data-menu-open="true"]) :is(.quick-contact-desktop, .quick-contact-mobile) { transition-delay: 0s; }
+}
+/* Keep the footer clear of the mobile bar */
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="pending"] { opacity: 1; transform: none; }
+  .btn:hover, a.group:active, .card-hover:active, .btn:active { transform: none; }
+  .group:hover .img-zoom img, .img-zoom:hover img { transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

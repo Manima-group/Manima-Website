@@ -4,9 +4,10 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/Icon";
 import { SectionHeading, CheckList, IllustrativeNote, JsonLd } from "@/components/ui";
 import { Founders } from "@/components/Founders";
+import { Testimonials } from "@/components/Testimonials";
 import { FlowDiagram, twinFlow } from "@/components/Diagrams";
 import { QuickEnquiry } from "@/components/forms/QuickEnquiry";
-import { products, industries, faqs, publishedCaseStudies, testimonials, clientLogos, training } from "@/content/company";
+import { products, industries, faqs, publishedCaseStudies, clientLogos, training } from "@/content/company";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -59,7 +60,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="border-b border-line">
         <div className="container-x grid gap-12 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
-          <div>
+          <div className="hero-rise">
             <p className="eyebrow">Software Engineering, Artificial Intelligence &amp; Digital Transformation</p>
             <h1 className="display mt-5 text-[2.6rem] text-ink sm:text-[3.6rem] lg:text-[4.1rem]">
               Engineering Technology. <span className="text-orange-700">Solving Business Problems.</span>
@@ -89,7 +90,7 @@ export default function HomePage() {
             </dl>
           </div>
 
-          <aside aria-label="What we build" className="self-start border border-line bg-white">
+          <aside aria-label="What we build" className="hero-aside self-start border border-line bg-white">
             <div className="flex items-center justify-between border-b border-line bg-mist px-6 py-4">
               <p className="text-sm font-semibold text-ink">What we build</p>
               <span className="font-mono text-xs text-body">06 practices</span>
@@ -148,9 +149,9 @@ export default function HomePage() {
             <SectionHeading eyebrow="Our divisions" title="Six practices, one engineering team." />
             <Link href="/services" className="link-arrow">View all services <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
-          <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {divisions.map((d) => (
-              <Link key={d.n} href={d.href} className="group flex flex-col bg-white p-8 hover:bg-orange-50">
+              <Link key={d.n} href={d.href} className="group card-hover flex flex-col bg-white p-8 hover:bg-orange-50">
                 <div className="flex items-center justify-between">
                   <Icon name={d.icon} className="h-7 w-7 text-orange-700" />
                   <span className="font-mono text-xs text-body">{d.n}</span>
@@ -195,9 +196,9 @@ export default function HomePage() {
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading eyebrow="Artificial intelligence" title="Intelligence Built Into Your Business" intro="AI is most valuable when it sits inside the software people already use. We engineer AI features as reliable, tested services, not experiments." />
-          <div className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div data-stagger className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {aiItems.map(([t, d, href]) => (
-              <Link key={t} href={href} className="group bg-white p-7 hover:bg-orange-50">
+              <Link key={t} href={href} className="group card-hover bg-white p-7 hover:bg-orange-50">
                 <h3 className="text-lg font-bold text-ink group-hover:text-orange-700">{t}</h3>
                 <p className="mt-2 leading-7 text-body">{d}</p>
               </Link>
@@ -241,9 +242,9 @@ export default function HomePage() {
             <SectionHeading eyebrow="Manima products" title="Software we build and run ourselves." />
             <Link href="/products" className="link-arrow">All products <Icon name="arrow" className="h-4 w-4" /></Link>
           </div>
-          <div className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+          <div data-stagger className="mt-14 grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
             {products.map((p) => (
-              <Link key={p.slug} href={`/products/${p.slug}`} className="group flex flex-col bg-white p-7 hover:bg-orange-50">
+              <Link key={p.slug} href={`/products/${p.slug}`} className="group card-hover flex flex-col bg-white p-7 hover:bg-orange-50">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-body">{p.category}</p>
                 <h3 className="display mt-4 text-[1.8rem] text-ink group-hover:text-orange-700">{p.name}</h3>
                 <p className="mt-1 text-sm italic text-navy-900">{p.tagline}</p>
@@ -278,7 +279,7 @@ export default function HomePage() {
         <section className="border-t border-line py-20">
           <div className="container-x">
             <SectionHeading eyebrow="Our work" title="Selected projects" />
-            <ul className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
+            <ul data-stagger className="mt-10 grid gap-px border border-line bg-line md:grid-cols-3">
               {cases.map((c) => (
                 <li key={c.slug} className="bg-white p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-body">{c.category}</p>
@@ -324,7 +325,7 @@ export default function HomePage() {
       <section className="border-y border-line bg-mist py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading eyebrow="Training" title="Practical AI and software training." intro="Hands-on programmes for companies and colleges, taught by practising engineers." />
-          <div className="mt-14 grid gap-px border border-line bg-line lg:grid-cols-2">
+          <div data-stagger className="mt-14 grid gap-px border border-line bg-line lg:grid-cols-2">
             {training.filter((t) => t.slug !== "ai-workshops").map((t) => (
               <div key={t.slug} className="bg-white p-8">
                 <h3 className="text-2xl font-bold text-ink">{t.name}</h3>
@@ -342,18 +343,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials (approved only) */}
-      {testimonials.length > 0 && (
-        <section className="py-20">
-          <div className="container-x grid gap-8 md:grid-cols-2">
-            {testimonials.map((t) => (
-              <blockquote key={t.name} className="border-l-2 border-orange-600 pl-6">
-                <p className="font-serif text-xl leading-8 text-ink">&ldquo;{t.quote}&rdquo;</p>
-                <footer className="mt-4 text-sm text-body">{t.name}, {t.role}, {t.company}</footer>
-              </blockquote>
-            ))}
-          </div>
-        </section>
-      )}
+      <Testimonials />
 
       {/* FAQ */}
       <section className="py-20 lg:py-28">
@@ -361,7 +351,7 @@ export default function HomePage() {
           <SectionHeading eyebrow="Questions" title="Frequently asked questions" />
           <div className="border-t border-line">
             {faqs.map((f) => (
-              <details key={f.q} className="group border-b border-line">
+              <details key={f.q} className="faq group border-b border-line">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold text-ink hover:text-orange-700">
                   {f.q}
                   <Icon name="chevron" className="h-5 w-5 flex-none transition-transform group-open:rotate-180" />

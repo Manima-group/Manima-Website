@@ -19,14 +19,14 @@ Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assista
 
 ## Hard rules
 - **Never** mention PNX Lab anywhere public (pages, metadata, structured data, sitemap, marketing).
-- No fake testimonials, client logos, statistics, ratings or metrics. Client case studies (Gaurangadham Books, Sagar Air Systems, Sriram Furniture) stay hidden (`approvedForPublication: false`) until written client permission.
+- No fake testimonials, client logos, statistics, ratings or metrics. Testimonials go in `testimonials` in `company.ts`, word for word with written permission and `approvedForPublication: true`; the homepage section is hidden until then. Client case studies (Gaurangadham Books, Sagar Air Systems, Sriram Furniture) stay hidden (`approvedForPublication: false`) until written client permission.
 - Illustrative examples must be labelled as illustrative. Scripted demos must be labelled as demonstrations.
 - Digital Twin copy: Manima is the software/integration provider. Never imply software or AI controls machinery without industrial safety systems.
 - Do not deploy to manima.co.in or change DNS without explicit approval from the founders.
 - Never send personal data to analytics. Optional scripts load only after consent.
 
 ## Design
-White and orange dominant; logo navy `#1F2D4D` for the footer and accents. Headlines: Source Serif 4; body/UI: Manrope. Primary action colour `#C2410C` (accessible on white). Hairline (1px) grids instead of rounded cards, 4px radius maximum, no gradients, no glow, hover/focus transitions only. See `docs/DESIGN_SYSTEM.md`.
+White and orange dominant; logo navy `#1F2D4D` for the footer and accents. Headlines: Source Serif 4; body/UI: Manrope. Primary action colour `#C2410C` (accessible on white). Hairline (1px) grids instead of rounded cards, 4px radius maximum, no gradients, no glow. Motion: calm micro-interactions (hover, press, scroll reveal), always disabled under reduced motion; no bounce, parallax or looping effects. See `docs/DESIGN_SYSTEM.md`.
 
 ## Architecture
 Static, SEO-first site (decision 2026-12-03: no backend or database). Hosted on Cloudflare Pages; see `docs/GO_LIVE.md`.

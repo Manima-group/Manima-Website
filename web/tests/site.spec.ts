@@ -101,3 +101,36 @@ test("query string pre-fills the demo form", async ({ page }) => {
   await rejectCookies(page);
   await expect(page.getByLabel("Product")).toHaveValue("Kokila AI");
 });
+
+test("quick contact: WhatsApp, call and email on every page, out of the way of the cookie banner", async ({ page }, info) => {
+  await page.goto("/services");
+  const bar = page.getByRole("navigation", { name: "Quick contact" }).filter({ visible: true });
+  // While the cookie banner is open, the quick-contact bar steps aside.
+  await expect(page.getByRole("dialog", { name: "Cookies on this website" })).toBeVisible();
+  await expect(bar).toHaveCount(0);
+  await rejectCookies(page);
+  await expect(bar).toHaveCount(1);
+  await expect(bar.locator('a[href="https://wa.me/919391267369"]')).toBeVisible();
+  await expect(bar.locator('a[href="tel:+919391267369"]')).toBeVisible();
+  await expect(bar.locator('a[href="mailto:business@manima.co.in"]')).toBeVisible();
+  if (info.project.name === "mobile") {
+    // The bar must not cover the end of the page.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const footerBottom = await page.locator("footer").evaluate((f) => f.getBoundingClientRect().bottom);
+    const barTop = await bar.evaluate((b) => b.getBoundingClientRect().top);
+    expect(footerBottom).toBeLessThanOrEqual(barTop + 1);
+  }
+});
+
+test("testimonials stay hidden until real quotes are approved", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "What our clients say" })).toHaveCount(0);
+});
+
+test("scroll reveal never hides content for reduced-motion visitors", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator('[data-reveal="pending"]')).toHaveCount(0);
+  await ctx.close();
+});

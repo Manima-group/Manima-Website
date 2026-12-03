@@ -9,7 +9,7 @@ export function Founders({ headingLevel = "h2" }: { headingLevel?: "h2" | "h3" }
     <div className="border-t border-line">
       {founders.map((f) => (
         <article key={f.slug} className="grid gap-8 border-b border-line py-10 sm:grid-cols-[240px_1fr] lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-14" aria-labelledby={`founder-${f.slug}`}>
-          <div className="relative aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[4px] bg-mist">
+          <div className="img-zoom relative aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-[4px] bg-mist">
             <Image src={f.photo} alt={`${f.name}, ${f.role} of Manima AI-Tech Solutions`} fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 240px, 300px" className="object-cover" />
           </div>
           <div className="max-w-3xl">

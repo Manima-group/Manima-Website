@@ -25,6 +25,11 @@ export function CookieConsent() {
     return () => window.removeEventListener("manima:open-consent", reopen);
   }, []);
 
+  // Lets other fixed elements (quick-contact bar) step aside while the banner is open.
+  useEffect(() => {
+    document.documentElement.dataset.consentOpen = String(visible);
+  }, [visible]);
+
   if (!visible) return null;
 
   const save = (p: typeof prefs) => {
