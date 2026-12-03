@@ -1,0 +1,59 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { products, getProduct } from "@/content/company";
+import { PageHero, SectionHeading, CheckList, JsonLd } from "@/components/ui";
+import { DemoForm } from "@/components/forms/Forms";
+import { site, absoluteUrl } from "@/content/site";
+
+export function generateStaticParams() {
+  return products.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const p = getProduct((await params).slug);
+  if (!p) return {};
+  return { title: p.metaTitle, description: p.metaDescription, alternates: { canonical: `/products/${p.slug}` }, openGraph: { title: p.metaTitle, description: p.metaDescription } };
+}
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const p = getProduct((await params).slug);
+  if (!p) notFound();
+  const soon = p.status === "Coming Soon";
+  return (
+    <>
+      <PageHero eyebrow={p.category} title={p.name} intro={`${p.tagline} ${p.description}`} crumbs={[{ label: "Products", href: "/products" }, { label: p.name, href: `/products/${p.slug}` }]}>
+        <a href="#demo" className="btn btn-primary">{p.cta}</a>
+        {soon && <span className="inline-flex items-center rounded-[3px] border border-orange-200 bg-white px-3 text-sm font-semibold text-orange-700">Coming soon</span>}
+      </PageHero>
+
+      {p.groups.length > 0 && (
+        <section className="py-16 lg:py-24">
+          <div className="container-x">
+            <SectionHeading eyebrow="Capabilities" title={`What ${p.name} does`} />
+            <div className={`mt-10 grid gap-12 ${p.groups.length > 1 ? "lg:grid-cols-2" : ""}`}>
+              {p.groups.map((g) => (
+                <div key={g.title}>
+                  {p.groups.length > 1 && <h3 className="mb-5 text-xl font-bold text-ink">{g.title}</h3>}
+                  <CheckList cols={p.groups.length > 1 ? 1 : 2} items={g.items} />
+                </div>
+              ))}
+            </div>
+            {p.audience && (
+              <p className="mt-10 text-body"><span className="font-semibold text-ink">Built for: </span>{p.audience.join(", ")}.</p>
+            )}
+          </div>
+        </section>
+      )}
+
+      <section id="demo" className="border-t border-line bg-mist py-16 lg:py-24">
+        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <SectionHeading eyebrow={soon ? "Register interest" : "Demo"} title={soon ? `Be the first to hear about ${p.name}` : p.cta} intro={soon ? "Leave your details and we will contact you when details are announced." : "Tell us about your business and we will arrange a walkthrough with the team."} />
+          <div className="border border-line bg-white p-6 sm:p-8"><DemoForm product={p.name} /></div>
+        </div>
+      </section>
+      {!soon && (
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: p.name, applicationCategory: "BusinessApplication", operatingSystem: "Web", description: p.metaDescription, url: absoluteUrl(`/products/${p.slug}`), publisher: { "@id": `${site.url}/#organization` } }} />
+      )}
+    </>
+  );
+}

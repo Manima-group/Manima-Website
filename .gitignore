@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+api/.venv/
+__pycache__/
+*.db
+api/private_uploads/
+web/test-results/
+web/playwright-report/
+.pytest_cache/
+web/tsconfig.tsbuildinfo
