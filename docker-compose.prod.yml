@@ -1,0 +1,38 @@
+# Production overrides: HTTPS via Caddy, no public port on the app, and an
+# outbox worker that retries emails every minute.
+# Use: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+services:
+  web:
+    ports: !reset []
+    expose: ["3000"]
+
+  caddy:
+    image: caddy:2.10-alpine
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN in .env}
+      REDIRECT_DOMAIN: ${REDIRECT_DOMAIN:-}
+      ACME_EMAIL: ${ACME_EMAIL:-business@manima.co.in}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro,z   # z = SELinux label on AlmaLinux
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+    restart: unless-stopped
+
+  outbox:
+    build: ./api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://manima:${POSTGRES_PASSWORD}@db:5432/manima
+      UPLOAD_DIR: /data/uploads
+    volumes: [uploads:/data/uploads]
+    command: ["sh", "-c", "while true; do python -m app.cli process-outbox; sleep 60; done"]
+    healthcheck: { disable: true }
+    depends_on:
+      api: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

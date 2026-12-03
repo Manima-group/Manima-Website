@@ -1,0 +1,17 @@
+# HTTPS reverse proxy. Caddy gets and renews the TLS certificate automatically
+# once DNS for the domain(s) points at this server and ports 80/443 are open.
+# Caddy replaces any X-Forwarded-For sent by the visitor with their real IP,
+# so the API's rate limiting cannot be bypassed with a forged header.
+{
+	email {$ACME_EMAIL}
+}
+
+# SITE_DOMAIN is the canonical host (www.manima.co.in). REDIRECT_DOMAIN
+# (manima.co.in) is optional; requests to it are sent to SITE_DOMAIN.
+{$SITE_DOMAIN} {$REDIRECT_DOMAIN} {
+	@other not host {$SITE_DOMAIN}
+	redir @other https://{$SITE_DOMAIN}{uri} permanent
+
+	encode zstd gzip
+	reverse_proxy web:3000
+}

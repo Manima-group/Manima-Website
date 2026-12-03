@@ -2,6 +2,10 @@
 
 **Do not deploy to www.manima.co.in or change DNS without explicit approval from the founders.** Deploy to staging first with `NEXT_PUBLIC_NOINDEX=true`.
 
+**Step-by-step for the GoDaddy VPS: see [GO_LIVE.md](GO_LIVE.md).** Production uses `docker-compose.prod.yml`: Caddy for automatic HTTPS, an outbox worker that retries emails every minute, and no public port on the app itself.
+
+**Step-by-step for the GoDaddy VPS: see [GO_LIVE.md](GO_LIVE.md).** Production uses `docker-compose.prod.yml` (Caddy for automatic HTTPS, an outbox worker that retries emails every minute, no public port on the app).
+
 ## Staging / production with Docker Compose (single VM)
 1. Provision a VM (2 vCPU, 4 GB RAM is plenty), install Docker.
 2. `cp .env.example .env`; set `ENVIRONMENT`, strong `SECRET_KEY`, `POSTGRES_PASSWORD`, `SITE_URL`, `ALLOWED_ORIGINS`, `COOKIE_SECURE=true`, `NEXT_PUBLIC_SITE_URL`.
