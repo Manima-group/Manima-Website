@@ -23,7 +23,7 @@ export const SERVICE_OPTIONS = [
   "College Training",
   "Not sure yet",
 ];
-export const PRODUCT_OPTIONS = ["Kokila AI", "Manima Hub", "GYM OS", "Manima One"];
+export const PRODUCT_OPTIONS = ["Kokila AI", "Manima Hub", "Gymozo", "Manima One"];
 export const INDUSTRY_OPTIONS = [
   "Manufacturing", "Industrial Engineering", "Education", "Retail and E-commerce", "Healthcare", "Fitness",
   "Interior Design and Furniture", "Real Estate", "Government and Public Sector", "Small and Medium Business", "Other",

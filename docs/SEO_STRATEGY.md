@@ -18,7 +18,7 @@ Not used on purpose: LocalBusiness with a street address (no verified address/Go
 | /services/digital-twin-development | Digital Twin development company India, industrial Digital Twin software, Digital Twin API integration |
 | /services/industry-4-0 · /iot-industrial-integration | Industry 4.0 software development, smart manufacturing software · IoT software development India, real-time machine monitoring software |
 | /training/corporate · /college | corporate AI training Hyderabad · AI workshops for colleges Hyderabad |
-| /products/kokila · /gym-os · /manima-hub | AI calling agent India · gym management software India · ERP software for small businesses |
+| /products/kokila · /gymozo · /manima-hub | AI calling agent India · gym management software India · ERP software for small businesses |
 
 ## To do
 Validate keywords in Search Console/Keyword Planner once connected; publish the reviewed articles in `/blog` and link them to services; set up Google Business Profile with the verified address and keep NAP consistent; add legacy URL redirects once the current site's indexed URLs are exported from Search Console. Rankings are not guaranteed.

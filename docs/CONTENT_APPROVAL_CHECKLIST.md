@@ -1,7 +1,7 @@
 # Content approval checklist (before going live)
 
 - [ ] Founders approve all page copy (services, products, industries, training, About).
-- [ ] Kokila AI, Manima Hub, GYM OS: confirm which listed capabilities are live today; mark others as planned or remove. Confirm public status (Available/Beta).
+- [ ] Kokila AI, Manima Hub, Gymozo: confirm which listed capabilities are live today; mark others as planned or remove. Confirm public status (Available/Beta).
 - [ ] Manima One: supply description, features, screenshots and launch status, or keep "coming soon".
 - [ ] Founder LinkedIn URLs (verified) and approval of photos/bios.
 - [ ] Udyam registration number: verify certificate before publishing.

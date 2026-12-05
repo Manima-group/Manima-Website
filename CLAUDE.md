@@ -15,7 +15,7 @@ Read `PROJECT_STATUS.md` first. Update it after every milestone.
 - Do not invent qualifications, employers, awards or certifications. Add LinkedIn URLs only when verified.
 
 ## Products
-Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assistant), Manima Hub (ERP/CRM), GYM OS (gym management), Manima One (coming soon; no functionality may be invented). Capabilities listed are from the brief and must be confirmed by the founders before go-live.
+Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assistant), Manima Hub (ERP/CRM), Gymozo (gym management), Manima One (coming soon; no functionality may be invented). Capabilities listed are from the brief and must be confirmed by the founders before go-live.
 
 ## Hard rules
 - **Never** mention PNX Lab anywhere public (pages, metadata, structured data, sitemap, marketing).
@@ -26,7 +26,7 @@ Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assista
 - Never send personal data to analytics. Optional scripts load only after consent.
 
 ## Design
-White and orange dominant; logo navy `#1F2D4D` for the footer and accents. Headlines: Source Serif 4; body/UI: Manrope. Primary action colour `#C2410C` (accessible on white). Hairline (1px) grids instead of rounded cards, 4px radius maximum, no gradients, no glow. Motion: calm micro-interactions (hover, press, scroll reveal), always disabled under reduced motion; no bounce, parallax or looping effects. Headings drop in word by word; `*key words*` in a heading title get a bold orange marker. Visuals are HTML/SVG mockups (`Mockups.tsx`: Hub and GYM OS; `ChatMockup.tsx`) labelled illustrative or scripted; the founders asked to remove the pump-set Digital Twin screen; no stock or AI/robot imagery without founder approval. See `docs/DESIGN_SYSTEM.md`.
+White and orange dominant; logo navy `#1F2D4D` for the footer and accents. Headlines: Source Serif 4; body/UI: Manrope. Primary action colour `#C2410C` (accessible on white). Hairline (1px) grids instead of rounded cards, 4px radius maximum, no gradients, no glow. Motion: calm micro-interactions (hover, press, scroll reveal), always disabled under reduced motion; no bounce, parallax or looping effects. Headings drop in word by word; `*key words*` in a heading title get a bold orange marker. Visuals are HTML/SVG mockups (`Mockups.tsx`: Hub and Gymozo; `ChatMockup.tsx`) labelled illustrative or scripted; the founders asked to remove the pump-set Digital Twin screen; no stock or AI/robot imagery without founder approval. See `docs/DESIGN_SYSTEM.md`.
 
 ## Architecture
 Static, SEO-first site (decision 2026-12-03: no backend or database). Hosted on Cloudflare Pages; see `docs/GO_LIVE.md`.

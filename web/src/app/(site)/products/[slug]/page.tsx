@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 </>
               )}
               {p.slug === "manima-hub" && <HubMockup />}
-              {p.slug === "gym-os" && <GymMockup />}
+              {p.slug === "gymozo" && <GymMockup />}
             </div>
           </div>
         </section>

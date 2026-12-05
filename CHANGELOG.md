@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — GYM OS renamed Gymozo
+- The gym product is now **Gymozo** (Gym + Ozone), tagline "Fresh air for your gym business." Name, tagline, page titles, demo chat, form options and mockup label updated.
+- Product page moved to `/products/gymozo`; `/products/gym-os` redirects there (301).
+
 ## 2026-12-03 — Premium pass
 - Removed the illustrative pump-set Digital Twin screen.
 - Stronger hero (larger type, location chip, engineering-paper grid, navy practices panel), refined type scale and spacing, eyebrow rules, numbered problem rows, navy Digital Twin band, card hover lines, header shadow on scroll, premium inner-page heroes.

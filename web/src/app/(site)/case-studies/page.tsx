@@ -21,7 +21,7 @@ export default function CaseStudies() {
               <SectionHeading title="Case studies are being prepared." intro="We are confirming publication permissions with our clients. In the meantime, we are happy to walk you through relevant work on a call, and to share references where clients have agreed." />
               <div className="border border-line p-8">
                 <p className="font-semibold text-ink">See our own products</p>
-                <p className="mt-2 text-body">Kokila AI, Manima Hub and GYM OS show how we design and run software.</p>
+                <p className="mt-2 text-body">Kokila AI, Manima Hub and Gymozo show how we design and run software.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link href="/products" className="btn btn-secondary">View products</Link>
                   <Link href="/book-consultation" className="btn btn-primary">Book a Consultation</Link>
