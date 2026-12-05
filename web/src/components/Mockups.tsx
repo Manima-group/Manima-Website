@@ -108,10 +108,10 @@ export function GymMockup() {
   ];
   return (
     <Frame
-      app="GYM OS"
+      app="Gymozo"
       section="Today"
       nav={["Today", "Members", "Attendance", "Plans", "Payments", "Trainers", "Reports"]}
-      label="Illustrative GYM OS screen with members, check-ins by hour and upcoming renewals"
+      label="Illustrative Gymozo screen with members, check-ins by hour and upcoming renewals"
       caption="Illustrative screen with sample data. Final screens are shown in the product demo."
     >
       <Tiles tiles={[{ label: "Active members", value: 312 }, { label: "Check-ins today", value: 86 }, { label: "Renewals this week", value: 14 }]} />

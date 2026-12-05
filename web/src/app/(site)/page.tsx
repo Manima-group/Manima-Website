@@ -26,7 +26,7 @@ const divisions = [
   { n: "02", title: "Artificial Intelligence and Machine Learning", text: "Predictive analytics, NLP, document processing, generative AI and model deployment.", href: "/services/ai-ml-development", icon: "brain" },
   { n: "03", title: "Digital Twin and Industry 4.0", text: "Industrial data integration, monitoring dashboards and connected 3D or VR environments.", href: "/services/digital-twin-development", icon: "twin" },
   { n: "04", title: "Business Automation", text: "Workflow, reporting, document and n8n automation, and API integration between systems.", href: "/services/business-automation", icon: "flow" },
-  { n: "05", title: "SaaS Product Development", text: "Our own products, Kokila AI, Manima Hub and GYM OS, and SaaS builds for clients.", href: "/products", icon: "box" },
+  { n: "05", title: "SaaS Product Development", text: "Our own products, Kokila AI, Manima Hub and Gymozo, and SaaS builds for clients.", href: "/products", icon: "box" },
   { n: "06", title: "Corporate and College Training", text: "Practical AI, automation and software training for employees, students and faculty.", href: "/training", icon: "teach" },
 ];
 
@@ -271,7 +271,7 @@ export default function HomePage() {
               <HubMockup />
             </div>
             <div>
-              <p className="mb-3 text-sm font-semibold text-ink">GYM OS <span className="font-normal text-body">· Gym management</span></p>
+              <p className="mb-3 text-sm font-semibold text-ink">Gymozo <span className="font-normal text-body">· Gym management</span></p>
               <GymMockup />
             </div>
           </div>

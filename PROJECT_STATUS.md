@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 3 December 2026. Statuses: Completed · In Progress · Pending · Blocked · Requires Credentials · Requires Content Approval.
+Last updated: 5 December 2026. Statuses: Completed · In Progress · Pending · Blocked · Requires Credentials · Requires Content Approval.
 
 ## Summary
 On 3 December 2026 the founders chose a **static, SEO-first website** with no backend or database: the goal is to rank on search engines and win clients. The site is a static Next.js export, hosted free on Cloudflare Pages, and enquiries are emailed to business@manima.co.in through Web3Forms. The earlier backend (lead database, admin dashboard, CRM sync) is removed and remains in git history.
@@ -11,7 +11,7 @@ On 3 December 2026 the founders chose a **static, SEO-first website** with no ba
 | Motion, mobile layout, product and chat mockups | Completed | Mockups use sample data and are labelled illustrative or scripted; swap in real product screenshots when available |
 | Homepage, navigation, mega menu, mobile menu | Completed | Client logos, case studies and testimonials render only when approved content exists |
 | 17 service, 10 industry, 3 training pages; About, Contact, Careers | Completed | |
-| 4 product pages | Completed / Requires Content Approval | Founders must confirm which capabilities are live |
+| 4 product pages | Completed / Requires Content Approval | Founders must confirm which capabilities are live. GYM OS renamed Gymozo on 5 December 2026 (`/products/gym-os` redirects to `/products/gymozo`) |
 | Enquiry forms (quick, requirements, quote, AI, chatbot, Digital Twin, consultation, demo, training, newsletter) | Completed / Requires Credentials | Client validation, conditional fields, honeypot; emailed via Web3Forms once `NEXT_PUBLIC_WEB3FORMS_KEY` is set; otherwise email/phone/WhatsApp fallback |
 | Technical SEO (metadata, canonical, sitemap, robots, JSON-LD, breadcrumbs, 404, redirects) | Completed | |
 | Security headers / CSP | Completed | `web/public/_headers` |

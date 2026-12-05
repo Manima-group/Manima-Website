@@ -756,7 +756,7 @@ Intended capabilities:
 Verify the actual implementation before publishing.
 URL: `/products/manima-hub`
 CTA: Explore Manima Hub.
-GYM OS
+GYM OS (renamed **Gymozo** on 5 December 2026; page now `/products/gymozo`)
 Category: Gym and fitness business management software.
 Target customers:
 

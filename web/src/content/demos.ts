@@ -7,7 +7,7 @@ import type { ChatLine } from "@/components/ChatMockup";
 export const leadChat: ChatLine[] = [
   { from: "bot", text: "Hello, I'm Kokila, Manima's business assistant. What would you like to improve?" },
   { from: "user", text: "We manage gym memberships in Excel and keep missing renewals." },
-  { from: "bot", text: "GYM OS, our fitness management software, tracks memberships, attendance and renewal dates. Would you like a demo, or should I note your requirements for our team?" },
+  { from: "bot", text: "Gymozo, our fitness management software, tracks memberships, attendance and renewal dates. Would you like a demo, or should I note your requirements for our team?" },
   { from: "user", text: "A demo, please." },
   { from: "bot", text: "I'll need your name and a phone number or email. Our team will confirm a time with you." },
 ];

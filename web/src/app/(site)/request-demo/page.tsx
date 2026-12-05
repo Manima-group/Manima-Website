@@ -5,7 +5,7 @@ import { RequirementsAside } from "@/components/RequirementsAside";
 
 export const metadata: Metadata = {
   title: "Request a Product Demo",
-  description: "Request a demo of Kokila AI, Manima Hub or GYM OS from Manima AI-Tech Solutions.",
+  description: "Request a demo of Kokila AI, Manima Hub or Gymozo from Manima AI-Tech Solutions.",
   alternates: { canonical: "/request-demo" },
 };
 

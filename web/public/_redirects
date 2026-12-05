@@ -3,3 +3,4 @@
 /quote /get-a-quote 301
 /admin /contact 301
 /admin/* /contact 301
+/products/gym-os /products/gymozo 301

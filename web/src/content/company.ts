@@ -88,14 +88,14 @@ export const products: Product[] = [
       "Manima Hub is an ERP, CRM and business management platform for leads, customers, sales, inventory, quotations and reporting.",
   },
   {
-    slug: "gym-os",
-    name: "GYM OS",
-    tagline: "Run your fitness business, not spreadsheets.",
+    slug: "gymozo",
+    name: "Gymozo",
+    tagline: "Fresh air for your gym business.",
     category: "Gym and fitness business management software",
     status: "Beta",
     summary: "Memberships, attendance, renewals, trainers and payments for gyms and studios.",
     description:
-      "GYM OS is management software for gyms, fitness centres, health clubs and training studios, covering the member lifecycle from registration to renewal.",
+      "Gymozo (Gym + Ozone) is management software for gyms, fitness centres, health clubs and training studios, covering the member lifecycle from registration to renewal.",
     audience: ["Gyms", "Fitness centres", "Health clubs", "Training studios"],
     groups: [
       {
@@ -112,11 +112,11 @@ export const products: Product[] = [
         ],
       },
     ],
-    cta: "Book a GYM OS Demo",
+    cta: "Book a Gymozo Demo",
     capabilitiesVerified: false,
-    metaTitle: "GYM OS: Gym Management Software in India",
+    metaTitle: "Gymozo: Gym Management Software in India",
     metaDescription:
-      "GYM OS is gym and fitness management software for memberships, attendance, renewals, payments and trainer management.",
+      "Gymozo is gym and fitness management software for memberships, attendance, renewals, payments and trainer management.",
   },
   {
     slug: "manima-one",
@@ -249,7 +249,7 @@ export const industries: Industry[] = [
     intro: "Gyms and studios run on memberships, attendance and renewals.",
     challenges: ["Missed renewals", "Manual attendance and payment tracking", "Limited member communication"],
     services: ["mobile-app-development", "crm-development", "business-automation"],
-    products: ["gym-os", "kokila"],
+    products: ["gymozo", "kokila"],
     useCases: ["Membership and renewal management", "Renewal reminder calls", "Trainer scheduling"],
   },
   {
