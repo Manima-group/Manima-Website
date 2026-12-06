@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 — Favicon
+- Added `/favicon.ico` (48, 32 and 16 px, from the Manima crest) with a `<link rel="icon">` on every page. Google Search Console had reported a 404 for it.
+
 ## 2026-12-05 — GYM OS renamed Gymozo
 - The gym product is now **Gymozo** (Gym + Ozone), tagline "Fresh air for your gym business." Name, tagline, page titles, demo chat, form options and mockup label updated.
 - Product page moved to `/products/gymozo`; `/products/gym-os` redirects there (301).
