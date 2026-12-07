@@ -181,3 +181,11 @@ test("chat mockup plays its conversation when scrolled into view", async ({ page
   await expect(chat.locator('[data-state="hidden"]')).toHaveCount(0, { timeout: 15000 });
   await expect(chat.getByRole("button", { name: "Replay" })).toBeVisible();
 });
+
+test("favicon.ico is served at the site root and linked in the head", async ({ page, request }) => {
+  const res = await request.get("/favicon.ico");
+  expect(res.status()).toBe(200);
+  expect((await res.body()).subarray(0, 4).toString("hex")).toBe("00000100");
+  await page.goto("/");
+  await expect(page.locator('link[rel="icon"][href="/favicon.ico"]')).toHaveCount(1);
+});
