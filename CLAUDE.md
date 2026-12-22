@@ -15,7 +15,7 @@ Read `PROJECT_STATUS.md` first. Update it after every milestone.
 - Do not invent qualifications, employers, awards or certifications. Add LinkedIn URLs only when verified.
 
 ## Products
-Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assistant), Manima Hub (ERP/CRM), Gymozo (gym management), Manima One (coming soon; no functionality may be invented). Capabilities listed are from the brief and must be confirmed by the founders before go-live.
+Kokila AI ("Intelligence that speaks." — Kokila Voice, Kokila Business Assistant), Manima Hub (client and project management; no inventory), Gymozo (gym management), Manima One (CRM and ERP with GST), Aakshara (school and college management). No functionality may be invented. Capabilities listed are from the brief and must be confirmed by the founders before go-live.
 
 ## Hard rules
 - **Never** mention PNX Lab anywhere public (pages, metadata, structured data, sitemap, marketing).
