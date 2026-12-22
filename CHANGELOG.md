@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-22 — Product pages and Team Manima content
+- Manima One now has a full page with a "Book a Demo" button; the "coming soon" label is gone.
+- New Aakshara page (school and college management), linked from the Education industry page.
+- Manima Hub copy matches the app: clients, quotations, invoices, projects and training. Inventory removed.
+- Gymozo: trainer management replaced by staff roles and attendance, which is what the current build has.
+- Sai Naveen's line no longer states a number of years, and the combined-years figure is removed.
+- Insights page: "Coming soon" and "in review" wording removed.
+
 ## 2026-12-06 — Favicon
 - Added `/favicon.ico` (48, 32 and 16 px, from the Manima crest) with a `<link rel="icon">` on every page. Google Search Console had reported a 404 for it.
 

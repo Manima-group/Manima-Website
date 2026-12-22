@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { products, getProduct } from "@/content/company";
@@ -7,6 +8,11 @@ import { site, absoluteUrl } from "@/content/site";
 import { ChatMockup } from "@/components/ChatMockup";
 import { HubMockup, GymMockup } from "@/components/Mockups";
 import { voiceCall, assistantChat } from "@/content/demos";
+
+const screenshots: Record<string, string> = {
+  "manima-one": "/images/product-manima-one.webp",
+  aakshara: "/images/product-aakshara.webp",
+};
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -29,10 +35,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         {soon && <span className="inline-flex items-center rounded-[3px] border border-orange-200 bg-white px-3 text-sm font-semibold text-orange-700">Coming soon</span>}
       </PageHero>
 
-      {p.slug !== "manima-one" && (
+      {!soon && (
         <section className="border-b border-line py-16 lg:py-24">
           <div className="container-x">
-            <SectionHeading eyebrow="A closer look" title={`Inside *${p.name}*`} intro="An illustrative look at the product. The demo walks you through the real screens with your own use case." />
+            <SectionHeading eyebrow="A closer look" title={`Inside *${p.name}*`} intro={screenshots[p.slug] ? "A screen from the product. In the demo, Team Manima walks you through it with your own use case." : "An illustrative look at the product. The demo walks you through the real screens with your own use case."} />
             <div className={`mt-10 grid gap-8 ${p.slug === "kokila" ? "lg:grid-cols-2" : "lg:max-w-4xl"}`}>
               {p.slug === "kokila" && (
                 <>
@@ -42,6 +48,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               )}
               {p.slug === "manima-hub" && <HubMockup />}
               {p.slug === "gymozo" && <GymMockup />}
+              {screenshots[p.slug] && (
+                <figure>
+                  <Image src={screenshots[p.slug]} alt={`${p.name} dashboard with sample data`} width={1440} height={900} className="h-auto w-full border border-line" />
+                  <figcaption className="mt-3 text-sm text-body">{p.name} dashboard, shown with sample data.</figcaption>
+                </figure>
+              )}
             </div>
           </div>
         </section>

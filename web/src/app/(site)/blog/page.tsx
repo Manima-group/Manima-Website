@@ -21,11 +21,11 @@ const upcoming = [
 export default function Blog() {
   return (
     <>
-      <PageHero eyebrow="Resources" title="Insights" intro="Practical, reviewed articles on AI, Digital Twin, Industry 4.0 and business software. The first articles are in technical review." crumbs={[{ label: "Insights", href: "/blog" }]} />
+      <PageHero eyebrow="Resources" title="Insights" intro="Practical, reviewed articles on AI, Digital Twin, Industry 4.0 and business software." crumbs={[{ label: "Insights", href: "/blog" }]} />
       <section className="py-16 lg:py-24">
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="In review" title="Coming soon" />
+            <SectionHeading eyebrow="Topics" title="Questions we help businesses answer" />
             <ul className="mt-8 border-t border-line">{upcoming.map((u) => <li key={u} className="border-b border-line py-4 font-semibold text-ink">{u}</li>)}</ul>
           </div>
           <div id="newsletter">
