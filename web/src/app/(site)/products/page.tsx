@@ -5,8 +5,8 @@ import { PageHero, CtaBand } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 
 export const metadata: Metadata = {
-  title: "Products: Kokila AI, Manima Hub, Gymozo, Manima One",
-  description: "Software products by Manima AI-Tech Solutions: Kokila AI voice and business assistant, Manima Hub ERP and CRM, Gymozo fitness management, and Manima One.",
+  title: "Products: Kokila AI, Manima Hub, Gymozo, Manima One, Aakshara",
+  description: "Software products by Manima AI-Tech Solutions: Kokila AI voice and business assistant, Manima Hub client and project management, Gymozo gym management, Manima One CRM and ERP, and Aakshara school and college management.",
   alternates: { canonical: "/products" },
 };
 

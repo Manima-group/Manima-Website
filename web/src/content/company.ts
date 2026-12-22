@@ -61,31 +61,32 @@ export const products: Product[] = [
   {
     slug: "manima-hub",
     name: "Manima Hub",
-    tagline: "One place to run sales and operations.",
-    category: "ERP, CRM and business management platform",
+    tagline: "Every client and project in one place.",
+    category: "Client and project management",
     status: "Beta",
-    summary: "Leads, customers, sales, inventory, quotations and reporting in one platform.",
+    summary: "Leads, clients, quotations, invoices, projects and training in one workspace.",
     description:
-      "Manima Hub brings customer relationships and day-to-day operations together for small and medium businesses, so sales, stock and reporting share the same data.",
+      "Manima Hub keeps leads, clients, quotations, invoices, projects and training programmes together. Clients get a private page to follow progress and download invoices.",
     groups: [
       {
         title: "Capabilities",
         items: [
           "Lead management",
-          "Customer management",
-          "Sales operations",
-          "Inventory",
+          "Client management",
           "Quotations",
-          "Business reporting",
-          "Workflow management",
+          "GST invoices",
+          "Projects",
+          "Training programmes",
+          "Team payments",
+          "Private client page",
         ],
       },
     ],
     cta: "Explore Manima Hub",
     capabilitiesVerified: false,
-    metaTitle: "Manima Hub: ERP and CRM Software for Small Businesses",
+    metaTitle: "Manima Hub: Client and Project Management Software",
     metaDescription:
-      "Manima Hub is an ERP, CRM and business management platform for leads, customers, sales, inventory, quotations and reporting.",
+      "Manima Hub keeps leads, clients, quotations, GST invoices, projects and training in one workspace, with a private page for each client.",
   },
   {
     slug: "gymozo",
@@ -93,7 +94,7 @@ export const products: Product[] = [
     tagline: "Fresh air for your gym business.",
     category: "Gym and fitness business management software",
     status: "Beta",
-    summary: "Memberships, attendance, renewals, trainers and payments for gyms and studios.",
+    summary: "Memberships, attendance, renewals, enquiries and payments for gyms and studios.",
     description:
       "Gymozo (Gym + Ozone) is management software for gyms, fitness centres, health clubs and training studios, covering the member lifecycle from registration to renewal.",
     audience: ["Gyms", "Fitness centres", "Health clubs", "Training studios"],
@@ -107,7 +108,7 @@ export const products: Product[] = [
           "Subscription management",
           "Payment tracking",
           "Membership renewals",
-          "Trainer management",
+          "Staff roles and attendance",
           "Fitness business reporting",
         ],
       },
@@ -116,22 +117,69 @@ export const products: Product[] = [
     capabilitiesVerified: false,
     metaTitle: "Gymozo: Gym Management Software in India",
     metaDescription:
-      "Gymozo is gym and fitness management software for memberships, attendance, renewals, payments and trainer management.",
+      "Gymozo is gym and fitness management software for memberships, attendance, renewals, enquiries and payments.",
   },
   {
     slug: "manima-one",
     name: "Manima One",
-    tagline: "Details coming soon.",
-    category: "Manima software product",
-    status: "Coming Soon",
-    summary: "A new Manima software product. Details will be announced at launch.",
+    tagline: "From first enquiry to paid invoice.",
+    category: "CRM and ERP with GST",
+    status: "Beta",
+    summary: "Enquiries, quotations, orders, stock, GST invoices and payments on one system.",
     description:
-      "Manima One is in development. Register your interest and we will share details, screenshots and availability when the product is announced.",
-    groups: [],
-    cta: "Register Interest",
+      "Manima One takes an enquiry through quotation, order, stock, GST invoice and payment, so sales, stores and accounts work from the same numbers.",
+    audience: ["Traders", "Distributors", "Growing companies"],
+    groups: [
+      {
+        title: "Capabilities",
+        items: [
+          "Enquiries and leads",
+          "Quotations",
+          "Sales orders",
+          "Stock",
+          "GST invoices",
+          "Payments",
+          "Access by role",
+          "Business reporting",
+        ],
+      },
+    ],
+    cta: "Book a Demo",
     capabilitiesVerified: false,
-    metaTitle: "Manima One: Coming Soon",
-    metaDescription: "Manima One is an upcoming software product from Manima AI-Tech Solutions. Register your interest.",
+    metaTitle: "Manima One: CRM and ERP Software with GST",
+    metaDescription:
+      "Manima One keeps enquiries, quotations, stock, GST invoices and payments on one system for Indian businesses. Book a demo with Team Manima.",
+  },
+  {
+    slug: "aakshara",
+    name: "Aakshara",
+    tagline: "School and college work, in one place.",
+    category: "School and college management",
+    status: "Beta",
+    summary: "Admissions, attendance, exams, fees and receipts, with a page for parents.",
+    description:
+      "Aakshara follows a student from admission to results. It has separate editions for schools and colleges, and parents get their own page.",
+    audience: ["Schools", "Junior colleges", "Degree colleges", "Engineering colleges"],
+    groups: [
+      {
+        title: "Capabilities",
+        items: [
+          "Admissions",
+          "Student records",
+          "Attendance",
+          "Timetable",
+          "Exams",
+          "Fees and receipts",
+          "Parent page",
+          "College placements",
+        ],
+      },
+    ],
+    cta: "Book a Demo",
+    capabilitiesVerified: false,
+    metaTitle: "Aakshara: School and College Management Software",
+    metaDescription:
+      "Aakshara by Manima: admissions, attendance, timetable, exams, fees and receipts for schools and colleges, with a page for parents.",
   },
 ];
 
@@ -153,7 +201,7 @@ export const founders: Founder[] = [
     slug: "sai-naveen",
     name: "Sai Naveen",
     role: "Founder",
-    experience: "6+ years in Python-backed AI/ML engineering",
+    experience: "Leads Python, AI and automation",
     bio: "Sai Naveen focuses on Python engineering, artificial intelligence, machine learning, intelligent automation, backend architecture and practical technology solutions for business problems.",
     expertise: [
       "Python Software Engineering",
@@ -204,7 +252,7 @@ export const industries: Industry[] = [
     intro: "Production, inventory and quality depend on data that often stays on the shop floor.",
     challenges: ["Limited visibility of machine status", "Manual production and stock records", "Disconnected ERP and plant data"],
     services: ["erp-development", "digital-twin-development", "industry-4-0", "ai-ml-development"],
-    products: ["manima-hub"],
+    products: ["manima-one"],
     useCases: ["Production line monitoring", "Defect detection from images", "Procurement to dispatch ERP"],
   },
   {
@@ -222,7 +270,7 @@ export const industries: Industry[] = [
     intro: "Institutions manage admissions, academics and communication across many stakeholders.",
     challenges: ["Admission enquiries handled manually", "Students need practical AI skills", "Information scattered across portals"],
     services: ["website-development", "ai-chatbot-development", "custom-software-development"],
-    products: [],
+    products: ["aakshara"],
     useCases: ["Admissions enquiry chatbot", "Student and faculty portals", "AI workshops for students"],
   },
   {
@@ -231,7 +279,7 @@ export const industries: Industry[] = [
     intro: "Retailers juggle stock, orders and customer communication across stores and online channels.",
     challenges: ["Stock mismatches across channels", "Slow response to customer questions", "Manual order processing"],
     services: ["ecommerce-development", "crm-development", "ai-chatbot-development"],
-    products: ["manima-hub"],
+    products: ["manima-one"],
     useCases: ["Online store with inventory sync", "Product recommendation assistant", "Demand forecasting"],
   },
   {
@@ -258,7 +306,7 @@ export const industries: Industry[] = [
     intro: "Furniture makers and interior firms coordinate quotes, production, procurement and dispatch.",
     challenges: ["Custom orders tracked on paper", "Material procurement delays", "No view of production status"],
     services: ["erp-development", "crm-development", "custom-software-development"],
-    products: ["manima-hub"],
+    products: ["manima-one"],
     useCases: ["Quotation to dispatch ERP", "Production stage tracking", "Customer order portal"],
   },
   {
@@ -285,7 +333,7 @@ export const industries: Industry[] = [
     intro: "Growing businesses need practical systems that fit their size and budget.",
     challenges: ["Operations on spreadsheets and WhatsApp", "No single customer view", "Limited in-house IT"],
     services: ["custom-software-development", "business-automation", "website-development"],
-    products: ["manima-hub", "kokila"],
+    products: ["manima-one", "manima-hub", "kokila"],
     useCases: ["Lead and customer management", "Billing and inventory", "Automated weekly reports"],
   },
 ];

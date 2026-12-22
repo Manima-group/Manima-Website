@@ -11,7 +11,7 @@ test("homepage shows brand, hero, founders and no excluded content", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Engineering Technology");
   await expect(page.getByRole("heading", { name: "Sai Naveen" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Srikanth" })).toBeVisible();
-  await expect(page.getByText("6+ years in Python-backed AI/ML engineering")).toBeVisible();
+  await expect(page.getByText("Leads Python, AI and automation")).toBeVisible();
   const html = await page.content();
   expect(html.toLowerCase()).not.toContain("pnx");
 });
@@ -32,7 +32,7 @@ test("cookie consent: optional tracking blocked until accepted, then withdrawabl
 });
 
 test("all main pages respond and have unique titles and canonicals", async ({ page }) => {
-  const paths = ["/about", "/services", "/services/ai-ml-development", "/services/digital-twin-development", "/services/ai-chatbot-development", "/products/kokila", "/products/manima-one", "/industries/manufacturing", "/training/corporate", "/contact", "/get-a-quote", "/privacy-policy"];
+  const paths = ["/about", "/services", "/services/ai-ml-development", "/services/digital-twin-development", "/services/ai-chatbot-development", "/products/kokila", "/products/manima-one", "/products/aakshara", "/industries/manufacturing", "/training/corporate", "/contact", "/get-a-quote", "/privacy-policy"];
   const titles = new Set<string>();
   for (const p of paths) {
     const res = await page.goto(p);
@@ -148,7 +148,7 @@ test("no page is wider than a small phone screen", async ({ browser }) => {
 
 test("at-a-glance counters render the true figures in the HTML", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  for (const n of ["17", "4", "10", "11"]) expect(html).toContain(`data-count="${n}"`);
+  for (const n of ["17", "5", "10", "2"]) expect(html).toContain(`data-count="${n}"`);
 });
 
 test("animated headings keep their full text for search engines and screen readers", async ({ page }) => {

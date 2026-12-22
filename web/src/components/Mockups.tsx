@@ -79,11 +79,11 @@ export function HubMockup() {
     <Frame
       app="Manima Hub"
       section="Sales overview"
-      nav={["Dashboard", "Leads", "Customers", "Sales", "Inventory", "Quotations", "Reports"]}
-      label="Illustrative Manima Hub dashboard with leads, quotations, stock alerts and monthly sales"
+      nav={["Dashboard", "Leads", "Clients", "Quotations", "Invoices", "Projects", "Training"]}
+      label="Illustrative Manima Hub dashboard with leads, quotations, projects and monthly sales"
       caption="Illustrative screen with sample data. Final screens are shown in the product demo."
     >
-      <Tiles tiles={[{ label: "New leads this week", value: 24 }, { label: "Open quotations", value: 9 }, { label: "Low-stock items", value: 3 }]} />
+      <Tiles tiles={[{ label: "New leads this week", value: 24 }, { label: "Open quotations", value: 9 }, { label: "Active projects", value: 3 }]} />
       <Bars title="Sales by month" values={[42, 55, 48, 63, 71, 86]} labels={["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]} />
       <div className="mt-4 border border-line">
         <p className="border-b border-line px-3 py-2 text-xs font-semibold text-ink">Lead pipeline</p>
@@ -110,7 +110,7 @@ export function GymMockup() {
     <Frame
       app="Gymozo"
       section="Today"
-      nav={["Today", "Members", "Attendance", "Plans", "Payments", "Trainers", "Reports"]}
+      nav={["Today", "Members", "Attendance", "Plans", "Payments", "Enquiries", "Reports"]}
       label="Illustrative Gymozo screen with members, check-ins by hour and upcoming renewals"
       caption="Illustrative screen with sample data. Final screens are shown in the product demo."
     >
